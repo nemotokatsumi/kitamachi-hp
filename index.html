@@ -83,7 +83,7 @@
 
         <!-- 画面幅いっぱいの月替わり写真 -->
         <section class="relative h-[26rem] md:h-[34rem] overflow-hidden" aria-label="今月の写真">
-            <img id="monthly-photo" src="images/top/default.jpg" alt="西川口駅西口の風景" class="w-full h-full object-cover">
+            <img id="monthly-photo" src="images/top/sakura.jpg" alt="満開の桜が咲く西川口4丁目公園" class="w-full h-full object-cover">
             <div class="absolute inset-0 bg-gradient-to-r from-black/70 via-black/35 to-black/5"></div>
             <div class="absolute inset-0">
                 <div class="max-w-6xl mx-auto h-full px-4 flex flex-col justify-center pb-16 text-white">
@@ -96,10 +96,7 @@
                     </div>
                 </div>
             </div>
-            <p id="photo-credit" class="absolute bottom-20 md:bottom-24 right-3 text-[10px] text-white/90 bg-black/35 backdrop-blur rounded-full px-3 py-1">
-                写真：<a href="https://commons.wikimedia.org/wiki/File:Nishi-Kawaguchi-STA_West.jpg" target="_blank" rel="noopener noreferrer" class="underline">MaedaAkihiko</a>
-                / <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ja" target="_blank" rel="noopener noreferrer" class="underline">CC BY-SA 4.0</a>
-            </p>
+            <p id="photo-credit" class="absolute bottom-20 md:bottom-24 right-3 text-[10px] md:text-xs text-white/90 bg-black/35 backdrop-blur rounded-full px-3 py-1">西川口4丁目公園の桜</p>
         </section>
 
         <div class="max-w-6xl mx-auto px-4">
@@ -226,7 +223,7 @@
             KitamachiNews.render(document.getElementById('news-list'), 5);
         }
 
-        // 月替わり写真：images/top/01.jpg〜12.jpg があれば表示。無ければ既定の写真（default.jpg）のまま
+        // 月替わり写真：images/top/01.jpg〜12.jpg があれば表示。無ければ既定の写真（sakura.jpg）のまま
         function setupMonthly() {
             const month = new Date().getMonth() + 1;
             const photo = document.getElementById('monthly-photo');
@@ -234,7 +231,7 @@
             monthly.onload = () => {
                 photo.src = monthly.src;
                 photo.alt = month + '月の北町の風景';
-                document.getElementById('photo-credit').hidden = true; // 既定写真のクレジットは月替わり写真では不要
+                document.getElementById('photo-credit').hidden = true; // 既定写真の説明は月替わり写真では不要
                 document.getElementById('photo-month').textContent = month + '月の北町';
             };
             monthly.src = 'images/top/' + String(month).padStart(2, '0') + '.jpg';
