@@ -9,7 +9,7 @@ window.KITAMACHI_KAIRAN = [
             {
                 name: '北町町会から',
                 items: [
-                    { title: '北町 防災だより 2026年12月号', issuer: '北町町会', type: 'pdf', url: 'pdfs/kairan/2026-12/bousai-dayori.pdf' },
+                    { title: '北町 防災だより 第030号（日頃の備え・合言葉は「TKB48」）', issuer: '北町町会', type: 'pdf', url: 'pdfs/kairan/2026-12/bousai-dayori.pdf' },
                     { title: '令和8年度 歳末パトロールのご協力のお願い（12/14〜12/20 20:00〜21:00）', issuer: '北町町会', type: 'pdf', url: 'pdfs/kairan/2026-12/saimatsu-patrol.pdf' },
                     { title: '令和8年度「はたちの祝い」対象者調査のお願い（12/25締切）', issuer: '北町町会', type: 'pdf', url: 'pdfs/kairan/2026-12/hatachi-iwai.pdf' }
                 ]
@@ -40,7 +40,7 @@ window.KITAMACHI_KAIRAN = [
             {
                 name: '北町町会から',
                 items: [
-                    { title: '北町 防災だより 2026年11月号', issuer: '北町町会', type: 'pdf', url: 'pdfs/kairan/2026-11/bousai-dayori.pdf' },
+                    { title: '北町 防災だより 第029号（大型家具は倒れても安全な配置に）', issuer: '北町町会', type: 'pdf', url: 'pdfs/kairan/2026-11/bousai-dayori.pdf' },
                     { title: '資源回収のお知らせ（11月：1日・8日・22日／12月：6日・13日・27日）', issuer: '北町町会', type: 'pdf', url: 'pdfs/kairan/2026-11/shigen-kaishu.pdf' }
                 ]
             },
@@ -114,7 +114,7 @@ window.KITAMACHI_KAIRAN = [
             {
                 name: '北町町会から',
                 items: [
-                    { title: '北町 防災だより 2026年9月号', issuer: '北町町会', type: 'pdf', url: 'pdfs/kairan/2026-09/bousai-dayori.pdf' },
+                    { title: '北町 防災だより 第027号（給水タンクは蛇口付きがおすすめ）', issuer: '北町町会', type: 'pdf', url: 'pdfs/kairan/2026-09/bousai-dayori.pdf' },
                     { title: '資源回収のお知らせ（9月：6日・13日・27日／10月：4日・11日・25日）', issuer: '北町町会', type: 'pdf', url: 'pdfs/kairan/2026-09/shigen-kaishu.pdf' },
                     { title: '令和8年度 緑の募金への協力について（お礼）', issuer: '北町町会', type: 'pdf', url: 'pdfs/kairan/2026-09/midori-bokin-orei.pdf' },
                     { title: '令和8年度 赤十字社員増強運動募金の協力について（お礼）', issuer: '北町町会', type: 'pdf', url: 'pdfs/kairan/2026-09/sekijuji-orei.pdf' }
@@ -151,7 +151,7 @@ window.KITAMACHI_KAIRAN = [
             {
                 name: '北町町会から',
                 items: [
-                    { title: '北町 防災だより 2026年8月号', issuer: '北町町会', type: 'pdf', url: 'pdfs/kairan/2026-08/bousai-dayori.pdf' },
+                    { title: '北町 防災だより 第026号（避難時のスマホ充電・乾電池式バッテリー）', issuer: '北町町会', type: 'pdf', url: 'pdfs/kairan/2026-08/bousai-dayori.pdf' },
                     { title: '資源回収のお知らせ（8月：2日・9日・23日／9月：6日・13日・27日）', issuer: '北町町会', type: 'pdf', url: 'pdfs/kairan/2026-08/shigen-kaishu.pdf' },
                     { title: '地区内クリーン清掃の実施とお願い（8/23日）', issuer: '北町町会', type: 'pdf', url: 'pdfs/kairan/2026-08/clean-seisou.pdf' },
                     { title: '愛のひと声パトロール（8/9〜8/15 20:00〜21:00）', issuer: '北町町会', type: 'pdf', url: 'pdfs/kairan/2026-08/aino-hitokoe-patrol.pdf' },
@@ -191,7 +191,7 @@ window.KITAMACHI_KAIRAN = [
             {
                 name: '北町町会から',
                 items: [
-                    { title: '北町 防災だより 2026年7月号', issuer: '北町町会', type: 'pdf', url: 'pdfs/kairan/2026-07/bousai-dayori.pdf' },
+                    { title: '北町 防災だより 第025号（災害時のトイレ・携帯トイレは必須）', issuer: '北町町会', type: 'pdf', url: 'pdfs/kairan/2026-07/bousai-dayori.pdf' },
                     { title: 'ラジオ体操（前期 7/18〜7/31 仲三会場／後期 8/22〜8/30 北町会場）', issuer: '北町町会・仲三町会', type: 'pdf', url: 'pdfs/kairan/2026-07/radio-taisou.pdf' },
                     { title: '踊り練習日のご案内（7/9木 19:00〜 横曽根公民館）・近隣町会の盆踊り日程', issuer: '北町町会', type: 'pdf', url: 'pdfs/kairan/2026-07/odori-renshu.pdf' }
                 ]
@@ -222,7 +222,7 @@ window.KITAMACHI_KAIRAN = [
             {
                 name: '北町町会から',
                 items: [
-                    { title: '北町 防災だより 2026年6月号', issuer: '北町町会', type: 'pdf', url: 'pdfs/kairan/2026-06/bousai-dayori.pdf' },
+                    { title: '北町 防災だより 第024号（家具と天井のすき間を埋めて転倒防止）', issuer: '北町町会', type: 'pdf', url: 'pdfs/kairan/2026-06/bousai-dayori.pdf' },
                     { title: '地区内クリーン清掃の実施とお願い（6/28日）', issuer: '北町町会', type: 'pdf', url: 'pdfs/kairan/2026-06/clean-seisou.pdf' }
                 ]
             },
@@ -252,7 +252,7 @@ window.KITAMACHI_KAIRAN = [
             {
                 name: '北町町会から',
                 items: [
-                    { title: '北町 防災だより 2026年5月号', issuer: '北町町会', type: 'pdf', url: 'pdfs/kairan/2026-05/bousai-dayori.pdf' },
+                    { title: '北町 防災だより 第023号（防災リュックに付けておくと便利なグッズ）', issuer: '北町町会', type: 'pdf', url: 'pdfs/kairan/2026-05/bousai-dayori.pdf' },
                     { title: '第73回 北町町会定期総会のご案内（5/17日 9:30〜 横曽根公民館）', issuer: '北町町会', type: 'pdf', url: 'pdfs/kairan/2026-05/soukai-annai.pdf' }
                 ]
             },
@@ -286,7 +286,7 @@ window.KITAMACHI_KAIRAN = [
             {
                 name: '北町町会から',
                 items: [
-                    { title: '北町 防災だより 2026年4月号', issuer: '北町町会', type: 'pdf', url: 'pdfs/kairan/2026-04/bousai-dayori.pdf' },
+                    { title: '北町 防災だより 第022号（キッチン・食器棚の地震対策）', issuer: '北町町会', type: 'pdf', url: 'pdfs/kairan/2026-04/bousai-dayori.pdf' },
                     { title: '地区内クリーン清掃の実施とお願い（4/26日）', issuer: '北町町会', type: 'pdf', url: 'pdfs/kairan/2026-04/clean-seisou.pdf' }
                 ]
             },
