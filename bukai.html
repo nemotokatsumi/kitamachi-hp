@@ -29,12 +29,27 @@
         .bu-chip svg { width: 1rem; height: 1rem; color: var(--green); }
         .bu-ico { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: .9rem; background: #fff4c2; color: #8a6a00; flex: none; }
         .bu-ico svg { width: 1.25rem; height: 1.25rem; }
-        .photos { display: grid; grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr)); gap: .5rem; }
-        .photos img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: .75rem; }
+        .bu-chip[aria-pressed="true"] { background: var(--green); border-color: var(--green); color: #fff; }
+        .bu-chip[aria-pressed="true"] svg { color: #fff; }
+        .photos { display: grid; grid-template-columns: repeat(2, 1fr); gap: .5rem; }
+        @media (min-width: 768px) { .photos { grid-template-columns: repeat(4, 1fr); } }
+        .photo-btn { position: relative; display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; border-radius: .75rem; overflow: hidden; }
+        .photo-btn img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; transition: transform .2s; }
+        .photo-btn:hover img { transform: scale(1.03); }
+        .photo-more { position: absolute; inset: 0; display: grid; place-items: center; background: rgba(0,0,0,.5); color: #fff; font-size: 1.5rem; font-weight: 700; }
+        #viewer { position: fixed; inset: 0; z-index: 50; background: rgba(10,14,12,.92); display: flex; align-items: center; justify-content: center; }
+        #viewer[hidden] { display: none; }
+        #viewer img { max-width: 92vw; max-height: 80vh; object-fit: contain; border-radius: .5rem; }
+        .viewer-btn { position: absolute; display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: 999px; background: rgba(255,255,255,.15); color: #fff; }
+        .viewer-btn:hover { background: rgba(255,255,255,.3); }
+        .viewer-btn svg { width: 1.5rem; height: 1.5rem; }
+        .fold > summary { list-style: none; }
+        .fold > summary::-webkit-details-marker { display: none; }
+        .fold[open] .fold-ico { transform: rotate(180deg); }
     </style>
     <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
     <script src="data/kairan.js?v=20261215"></script>
-    <script src="data/katsudo.js?v=20261215"></script>
+    <script src="data/katsudo.js?v=20261215c"></script>
 </head>
 <body>
     <header class="sticky top-0 z-40 bg-white/85 backdrop-blur border-b border-black/5">
@@ -53,10 +68,19 @@
         <main class="max-w-4xl mx-auto px-4 py-10">
         <p class="eyebrow px-1">ACTIVITIES</p>
         <h1 class="font-round font-bold text-2xl md:text-3xl mt-1 px-1">各部の活動紹介</h1>
-        <p class="text-sm text-[var(--muted)] mt-3 px-1 leading-relaxed">北町町会の各部の活動をご紹介します。見たい部を選んでください。</p>
+        <p class="text-sm text-[var(--muted)] mt-3 px-1 leading-relaxed">北町町会の各部の活動をご紹介します。下のボタンで見たい部を選んでください。</p>
         <nav id="bu-nav" class="flex flex-wrap gap-2 mt-6 px-1" aria-label="部の一覧"></nav>
-        <div id="bu-list" class="mt-10 space-y-12"></div>
+        <div id="bu-list" class="mt-8"></div>
     </main>
+
+    <!-- 写真の拡大表示 -->
+    <div id="viewer" hidden role="dialog" aria-modal="true" aria-label="写真の拡大表示">
+        <img id="viewer-img" alt="">
+        <p id="viewer-count" class="absolute top-4 left-1/2 -translate-x-1/2 text-sm font-bold text-white/80"></p>
+        <button type="button" id="viewer-close" class="viewer-btn top-3 right-3" aria-label="閉じる"><i data-lucide="x"></i></button>
+        <button type="button" id="viewer-prev" class="viewer-btn left-2 md:left-6 top-1/2 -translate-y-1/2" aria-label="前の写真"><i data-lucide="chevron-left"></i></button>
+        <button type="button" id="viewer-next" class="viewer-btn right-2 md:right-6 top-1/2 -translate-y-1/2" aria-label="次の写真"><i data-lucide="chevron-right"></i></button>
+    </div>
 
     <footer class="mt-10 bg-[#163d29] text-white/50">
         <p class="text-center text-[10px] tracking-widest py-8">&copy; 2026 NISHIKAWAGUCHI KITAMACHI CHOKAI</p>
@@ -100,68 +124,168 @@
             return list.children.length ? list : null;
         }
 
-        // 活動報告のカード
+        // 写真の拡大表示（左右でめくれる）
+        const viewer = { list: [], index: 0, title: '' };
+        function showPhoto(index) {
+            const n = viewer.list.length;
+            viewer.index = (index + n) % n;
+            const img = document.getElementById('viewer-img');
+            img.src = viewer.list[viewer.index];
+            img.alt = viewer.title + '（' + (viewer.index + 1) + '枚目）';
+            document.getElementById('viewer-count').textContent = (viewer.index + 1) + ' / ' + n;
+            const many = n > 1;
+            document.getElementById('viewer-prev').hidden = !many;
+            document.getElementById('viewer-next').hidden = !many;
+        }
+        function openViewer(list, index, title) {
+            viewer.list = list;
+            viewer.title = title;
+            showPhoto(index);
+            document.getElementById('viewer').hidden = false;
+            document.body.style.overflow = 'hidden';
+            document.getElementById('viewer-close').focus();
+        }
+        function closeViewer() {
+            document.getElementById('viewer').hidden = true;
+            document.body.style.overflow = '';
+        }
+        function setupViewer() {
+            const box = document.getElementById('viewer');
+            document.getElementById('viewer-close').addEventListener('click', closeViewer);
+            document.getElementById('viewer-prev').addEventListener('click', () => showPhoto(viewer.index - 1));
+            document.getElementById('viewer-next').addEventListener('click', () => showPhoto(viewer.index + 1));
+            box.addEventListener('click', e => { if (e.target === box) closeViewer(); });
+            document.addEventListener('keydown', e => {
+                if (box.hidden) return;
+                if (e.key === 'Escape') closeViewer();
+                if (e.key === 'ArrowLeft') showPhoto(viewer.index - 1);
+                if (e.key === 'ArrowRight') showPhoto(viewer.index + 1);
+            });
+            let startX = null;
+            box.addEventListener('touchstart', e => { startX = e.touches[0].clientX; }, { passive: true });
+            box.addEventListener('touchend', e => {
+                if (startX === null) return;
+                const dx = e.changedTouches[0].clientX - startX;
+                if (Math.abs(dx) > 40) showPhoto(viewer.index + (dx < 0 ? 1 : -1));
+                startX = null;
+            });
+        }
+
+        // 活動報告のカード（写真は4枚まで並べ、残りは「+N」で表示）
+        const PHOTO_LIMIT = 4;
         function postCard(post) {
             const card = el('article', 'card p-5 md:p-6');
             card.append(el('p', 'text-xs font-bold text-[var(--green)]', post.date), el('h3', 'font-round font-bold text-lg mt-1', post.title));
             if (post.text) card.appendChild(el('p', 'text-sm leading-relaxed mt-3 whitespace-pre-line', post.text));
-            if (post.photos && post.photos.length) {
+            const list = post.photos || [];
+            if (list.length) {
                 const photos = el('div', 'photos mt-4');
-                post.photos.forEach(src => {
-                    const link = el('a');
-                    link.href = src;
-                    link.target = '_blank';
-                    link.rel = 'noopener noreferrer';
+                list.slice(0, PHOTO_LIMIT).forEach((src, index) => {
+                    const button = el('button', 'photo-btn');
+                    button.type = 'button';
+                    button.setAttribute('aria-label', '写真を大きく見る（' + (index + 1) + '枚目／全' + list.length + '枚）');
                     const img = el('img');
                     img.src = src;
-                    img.alt = post.title;
+                    img.alt = '';
                     img.loading = 'lazy';
-                    link.appendChild(img);
-                    photos.appendChild(link);
+                    button.appendChild(img);
+                    const rest = list.length - PHOTO_LIMIT;
+                    if (index === PHOTO_LIMIT - 1 && rest > 0) button.appendChild(el('span', 'photo-more', '+' + rest));
+                    button.addEventListener('click', () => openViewer(list, index, post.title));
+                    photos.appendChild(button);
                 });
                 card.appendChild(photos);
             }
             return card;
         }
 
+        // 新しいものから3件だけ表示し、それより前は折りたたむ
+        const SHOW_LATEST = 3;
+        function foldBox(label) {
+            const box = el('details', 'fold');
+            const summary = el('summary', 'flex items-center justify-center gap-1 min-h-[48px] rounded-full bg-white border border-black/10 text-sm font-bold text-[var(--green)] cursor-pointer hover:bg-[var(--green-soft)]');
+            summary.append(icon('chevron-down', 'w-4 h-4 fold-ico'), document.createTextNode(label));
+            const inner = el('div', 'mt-4 space-y-4');
+            box.append(summary, inner);
+            return { box, inner };
+        }
+
+        // 部ごとの中身
+        function buSection(bu, posts) {
+            const section = el('section');
+            section.id = 'panel-' + bu.id;
+            const title = el('div', 'flex items-center gap-3 px-1');
+            const ico = el('span', 'bu-ico');
+            ico.appendChild(icon(bu.icon));
+            title.append(ico, el('h2', 'font-round font-bold text-xl md:text-2xl', bu.name));
+            section.appendChild(title);
+
+            const body = el('div', 'mt-4 space-y-4');
+            const own = posts.filter(post => post.bu === bu.id);
+            own.slice(0, SHOW_LATEST).forEach(post => body.appendChild(postCard(post)));
+            if (own.length > SHOW_LATEST) {
+                const fold = foldBox('過去の活動を見る（' + (own.length - SHOW_LATEST) + '件）');
+                own.slice(SHOW_LATEST).forEach(post => fold.inner.appendChild(postCard(post)));
+                body.appendChild(fold.box);
+            }
+            if (bu.id === 'bousai') {
+                const docs = bousaiList();
+                if (docs) {
+                    body.appendChild(el('h3', 'text-sm font-bold text-[var(--muted)] px-1 pt-2', '防災だより（毎月の回覧）'));
+                    const items = Array.from(docs.children);
+                    const latest = el('ul', 'card p-2');
+                    items.slice(0, SHOW_LATEST).forEach(li => latest.appendChild(li));
+                    body.appendChild(latest);
+                    if (items.length > SHOW_LATEST) {
+                        const fold = foldBox('過去の防災だよりを見る（' + (items.length - SHOW_LATEST) + '号）');
+                        const older = el('ul', 'card p-2');
+                        items.slice(SHOW_LATEST).forEach(li => older.appendChild(li));
+                        fold.inner.appendChild(older);
+                        body.appendChild(fold.box);
+                    }
+                }
+            }
+            if (!body.children.length) {
+                body.appendChild(el('p', 'card p-6 text-sm text-center text-[var(--muted)]', '活動報告は準備中です。'));
+            }
+            section.appendChild(body);
+            return section;
+        }
+
+        // 部のボタンで1つの部だけを表示する（URLの #bouhan などでも選べる）
         function render() {
             const nav = document.getElementById('bu-nav');
             const list = document.getElementById('bu-list');
+            const bukai = window.KITAMACHI_BUKAI || [];
             const posts = window.KITAMACHI_KATSUDO || [];
-            (window.KITAMACHI_BUKAI || []).forEach(bu => {
-                const chip = el('a', 'month-chip bu-chip');
-                chip.href = '#' + bu.id;
+            const chips = {};
+            const panels = {};
+
+            function select(id, updateUrl) {
+                if (!panels[id]) id = (posts[0] && panels[posts[0].bu]) ? posts[0].bu : bukai[0].id;
+                bukai.forEach(bu => {
+                    chips[bu.id].setAttribute('aria-pressed', bu.id === id ? 'true' : 'false');
+                    panels[bu.id].hidden = bu.id !== id;
+                });
+                if (updateUrl) history.replaceState(null, '', '#' + id);
+            }
+
+            bukai.forEach(bu => {
+                const chip = el('button', 'month-chip bu-chip');
+                chip.type = 'button';
+                chip.setAttribute('aria-controls', 'panel-' + bu.id);
                 chip.append(icon(bu.icon), document.createTextNode(bu.name));
+                chip.addEventListener('click', () => select(bu.id, true));
+                chips[bu.id] = chip;
                 nav.appendChild(chip);
 
-                const section = el('section', 'scroll-mt-24');
-                section.id = bu.id;
-                const title = el('div', 'flex items-center gap-3 px-1');
-                const ico = el('span', 'bu-ico');
-                ico.appendChild(icon(bu.icon));
-                title.append(ico, el('h2', 'font-round font-bold text-xl md:text-2xl', bu.name));
-                section.appendChild(title);
-
-                const body = el('div', 'mt-4 space-y-4');
-                if (bu.id === 'bousai') {
-                    const docs = bousaiList();
-                    if (docs) {
-                        body.appendChild(el('h3', 'text-sm font-bold text-[var(--muted)] px-1', '防災だより（毎月の回覧）'));
-                        body.appendChild(docs);
-                    }
-                }
-                posts.filter(post => post.bu === bu.id).forEach(post => body.appendChild(postCard(post)));
-                if (!body.children.length) {
-                    body.appendChild(el('p', 'card p-6 text-sm text-center text-[var(--muted)]', '活動報告は準備中です。'));
-                }
-                section.appendChild(body);
-                list.appendChild(section);
+                panels[bu.id] = buSection(bu, posts);
+                list.appendChild(panels[bu.id]);
             });
+            select(location.hash.slice(1), false);
+            window.addEventListener('hashchange', () => select(location.hash.slice(1), false));
+            setupViewer();
             if (window.lucide) lucide.createIcons();
-            if (location.hash) {
-                const target = document.getElementById(location.hash.slice(1));
-                if (target) target.scrollIntoView();
-            }
         }
 
         window.addEventListener('DOMContentLoaded', render);

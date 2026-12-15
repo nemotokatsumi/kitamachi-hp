@@ -1,6 +1,7 @@
 // 新着情報（新しい日付が上に並びます。上に追加していけばOK）
 // link は省略可。サイト内のページ・PDFは相対パス、外部サイトは https:// から
 window.KITAMACHI_NEWS = [
+    { date: '2026.12.15', category: '防犯', content: '防犯部：12/15（火）の歳末パトロールの様子を掲載しました（写真7枚）', link: 'bukai.html#bouhan' },
     { date: '2026.12.06', category: '回覧', content: '12月の回覧・配布書類を掲載しました（防災だより・はたちの祝い・ごみ収集日カレンダーほか）', link: 'kairan.html#m2026-12' },
     { date: '2026.12.06', category: '防犯', content: '12/14（月）〜20（日）歳末パトロール 20:00〜21:00（北町公園前集合・各班2名程度のご協力をお願いします）', link: 'pdfs/kairan/2026-12/saimatsu-patrol.pdf' },
     { date: '2026.12.06', category: 'ごみ', content: '年末年始のごみ収集：北町（火・金地区）の一般ごみは12/29（火）まで・1/5（火）から、プラスチックは12/23（水）まで・1/6（水）から', link: 'pdfs/kairan/2026-12/nenmatsu-nenshi-gomi.pdf' },

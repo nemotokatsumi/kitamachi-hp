@@ -13,7 +13,9 @@ window.KITAMACHI_BUKAI = [
 // 活動報告（新しいものを先頭に追加してください）
 // bu: 上の id / date: 'YYYY.MM.DD' / photos: 画像のパス（images/katsudo/ に置く。省略可）
 // 防災部の「防災だより」は data/kairan.js から自動で一覧になるので、ここに書かなくてOK
+// 何日も続く行事は1つの記事にまとめ、日ごとに本文の「・12/15（火）の様子…」の行と photos を足していく（date は最新の日に更新）
 // 例：
 // { bu: 'eisei', date: '2026.11.15', title: 'クリーンタウン作戦に参加しました', text: '本文', photos: ['images/katsudo/2026-11-cleantown-1.jpg'] },
 window.KITAMACHI_KATSUDO = [
+    { bu: 'bouhan', date: '2026.12.15', title: '歳末パトロール（12/14〜12/20）', text: '12月14日（月）から20日（日）まで、毎晩20:00〜21:00に歳末パトロールを行っています。反射ベストと誘導灯を身につけ、皆さんで夜の町内を歩いて見回っています。\n\n・12/15（火）の様子を掲載しました（写真7枚）\n\nご参加・ご協力いただいている皆さん、ありがとうございます。', photos: ['images/katsudo/2026-12-15-patrol-1.jpg', 'images/katsudo/2026-12-15-patrol-2.jpg', 'images/katsudo/2026-12-15-patrol-3.jpg', 'images/katsudo/2026-12-15-patrol-4.jpg', 'images/katsudo/2026-12-15-patrol-5.jpg', 'images/katsudo/2026-12-15-patrol-6.jpg', 'images/katsudo/2026-12-15-patrol-7.jpg'] }
 ];
