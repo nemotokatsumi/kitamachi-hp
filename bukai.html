@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>各部の活動紹介 | 西川口 北町町会</title>
+    <meta name="theme-color" content="#2f7d4f">
+    <meta name="description" content="西川口北町町会の婦人部・体育部・防災部・防犯部・衛生部・資源部・青少年部／子ども会の活動を紹介しています。">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Zen+Maru+Gothic:wght@500;700&display=swap');
+        :root { --green: #2f7d4f; --green-dark: #1d5236; --green-soft: #e8f3ec; --cream: #fffbea; --sky: #eaf6fb; --ink: #1f2a24; --muted: #66736b; }
+        body { font-family: 'Noto Sans JP', sans-serif; background: #f5f6f1; color: var(--ink); -webkit-font-smoothing: antialiased; }
+        .font-round { font-family: 'Zen Maru Gothic', 'Noto Sans JP', sans-serif; }
+        .card { background: #fff; border-radius: 1.25rem; box-shadow: 0 1px 2px rgba(31,42,36,.04), 0 8px 24px rgba(31,42,36,.06); }
+        .eyebrow { font-size: .7rem; font-weight: 700; letter-spacing: .2em; color: var(--green); }
+        .doc { display: flex; align-items: center; gap: .9rem; min-height: 60px; padding: .75rem 1rem; border-radius: 1rem; transition: background .2s; }
+        .doc:hover { background: var(--cream); }
+        .doc .ico { flex: none; display: grid; place-items: center; width: 2.4rem; height: 2.4rem; border-radius: .8rem; }
+        .doc .ico svg { width: 1.15rem; height: 1.15rem; }
+        .doc.is-pdf .ico { background: #fde8e4; color: #b4412b; }
+        .doc.is-link .ico { background: #d9f0f8; color: #1b6f8c; }
+        .badge { font-size: .65rem; font-weight: 700; border-radius: 999px; padding: .1rem .55rem; white-space: nowrap; }
+        .is-pdf .badge { background: #fde8e4; color: #9a3522; }
+        .is-link .badge { background: #d9f0f8; color: #155a72; }
+        .month-chip { display: inline-flex; align-items: center; min-height: 40px; padding: .4rem 1rem; border-radius: 999px; font-size: .85rem; font-weight: 700; background: #fff; border: 1px solid rgba(0,0,0,.08); }
+        .month-chip:hover { background: var(--green-soft); }
+        .bu-chip { gap: .4rem; }
+        .bu-chip svg { width: 1rem; height: 1rem; color: var(--green); }
+        .bu-ico { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: .9rem; background: #fff4c2; color: #8a6a00; flex: none; }
+        .bu-ico svg { width: 1.25rem; height: 1.25rem; }
+        .photos { display: grid; grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr)); gap: .5rem; }
+        .photos img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: .75rem; }
+    </style>
+    <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+    <script src="data/kairan.js?v=20261206b"></script>
+    <script src="data/katsudo.js?v=20261215"></script>
+</head>
+<body>
+    <header class="sticky top-0 z-40 bg-white/85 backdrop-blur border-b border-black/5">
+        <div class="max-w-4xl mx-auto flex items-center gap-3 px-4 py-3 md:py-4">
+            <a href="index.html" class="flex items-center gap-3" aria-label="西川口 北町町会 トップへ">
+                <span class="grid place-items-center w-9 h-9 md:w-10 md:h-10 rounded-xl bg-[var(--green)] text-white font-round font-bold">北</span>
+                <span>
+                    <span class="block font-round font-bold text-lg md:text-xl leading-tight">西川口 北町町会</span>
+                    <span class="block text-[11px] md:text-xs text-[var(--muted)]">みんなでつくる 安心・安全な北町</span>
+                </span>
+            </a>
+            <a href="index.html" class="ml-auto inline-flex items-center gap-1 min-h-[44px] px-3 text-sm font-bold text-[var(--green)] hover:text-[var(--green-dark)]"><i data-lucide="arrow-left" class="w-4 h-4"></i>トップへ</a>
+        </div>
+    </header>
+
+        <main class="max-w-4xl mx-auto px-4 py-10">
+        <p class="eyebrow px-1">ACTIVITIES</p>
+        <h1 class="font-round font-bold text-2xl md:text-3xl mt-1 px-1">各部の活動紹介</h1>
+        <p class="text-sm text-[var(--muted)] mt-3 px-1 leading-relaxed">北町町会の各部の活動をご紹介します。見たい部を選んでください。</p>
+        <nav id="bu-nav" class="flex flex-wrap gap-2 mt-6 px-1" aria-label="部の一覧"></nav>
+        <div id="bu-list" class="mt-10 space-y-12"></div>
+    </main>
+
+    <footer class="mt-10 bg-[#163d29] text-white/50">
+        <p class="text-center text-[10px] tracking-widest py-8">&copy; 2026 NISHIKAWAGUCHI KITAMACHI CHOKAI</p>
+    </footer>
+
+    <script>
+        function el(tag, className, text) {
+            const node = document.createElement(tag);
+            if (className) node.className = className;
+            if (text) node.textContent = text;
+            return node;
+        }
+
+        function icon(name, className) {
+            const i = document.createElement('i');
+            i.setAttribute('data-lucide', name);
+            if (className) i.setAttribute('class', className);
+            return i;
+        }
+
+        // 防災部：回覧に入っている「防災だより」を新しい順に一覧にする
+        function bousaiList() {
+            const list = el('ul', 'card p-2');
+            (window.KITAMACHI_KAIRAN || []).forEach(month => {
+                month.groups.forEach(group => group.items.forEach(item => {
+                    if (item.issuer !== '北町町会' || item.title.indexOf('防災だより') === -1) return;
+                    const a = el('a', 'doc is-pdf');
+                    a.href = item.url;
+                    a.target = '_blank';
+                    a.rel = 'noopener noreferrer';
+                    const ico = el('span', 'ico');
+                    ico.appendChild(icon('file-text'));
+                    const body = el('span', 'flex-1 min-w-0');
+                    body.append(el('span', 'block font-bold text-sm md:text-base leading-snug', item.title), el('span', 'block text-xs text-[var(--muted)] mt-0.5', month.label + 'の回覧'));
+                    a.append(ico, body, el('span', 'badge', 'PDF'));
+                    const li = el('li');
+                    li.appendChild(a);
+                    list.appendChild(li);
+                }));
+            });
+            return list.children.length ? list : null;
+        }
+
+        // 活動報告のカード
+        function postCard(post) {
+            const card = el('article', 'card p-5 md:p-6');
+            card.append(el('p', 'text-xs font-bold text-[var(--green)]', post.date), el('h3', 'font-round font-bold text-lg mt-1', post.title));
+            if (post.text) card.appendChild(el('p', 'text-sm leading-relaxed mt-3 whitespace-pre-line', post.text));
+            if (post.photos && post.photos.length) {
+                const photos = el('div', 'photos mt-4');
+                post.photos.forEach(src => {
+                    const link = el('a');
+                    link.href = src;
+                    link.target = '_blank';
+                    link.rel = 'noopener noreferrer';
+                    const img = el('img');
+                    img.src = src;
+                    img.alt = post.title;
+                    img.loading = 'lazy';
+                    link.appendChild(img);
+                    photos.appendChild(link);
+                });
+                card.appendChild(photos);
+            }
+            return card;
+        }
+
+        function render() {
+            const nav = document.getElementById('bu-nav');
+            const list = document.getElementById('bu-list');
+            const posts = window.KITAMACHI_KATSUDO || [];
+            (window.KITAMACHI_BUKAI || []).forEach(bu => {
+                const chip = el('a', 'month-chip bu-chip');
+                chip.href = '#' + bu.id;
+                chip.append(icon(bu.icon), document.createTextNode(bu.name));
+                nav.appendChild(chip);
+
+                const section = el('section', 'scroll-mt-24');
+                section.id = bu.id;
+                const title = el('div', 'flex items-center gap-3 px-1');
+                const ico = el('span', 'bu-ico');
+                ico.appendChild(icon(bu.icon));
+                title.append(ico, el('h2', 'font-round font-bold text-xl md:text-2xl', bu.name));
+                section.appendChild(title);
+
+                const body = el('div', 'mt-4 space-y-4');
+                if (bu.id === 'bousai') {
+                    const docs = bousaiList();
+                    if (docs) {
+                        body.appendChild(el('h3', 'text-sm font-bold text-[var(--muted)] px-1', '防災だより（毎月の回覧）'));
+                        body.appendChild(docs);
+                    }
+                }
+                posts.filter(post => post.bu === bu.id).forEach(post => body.appendChild(postCard(post)));
+                if (!body.children.length) {
+                    body.appendChild(el('p', 'card p-6 text-sm text-center text-[var(--muted)]', '活動報告は準備中です。'));
+                }
+                section.appendChild(body);
+                list.appendChild(section);
+            });
+            if (window.lucide) lucide.createIcons();
+            if (location.hash) {
+                const target = document.getElementById(location.hash.slice(1));
+                if (target) target.scrollIntoView();
+            }
+        }
+
+        window.addEventListener('DOMContentLoaded', render);
+    </script>
+</body>
+</html>
