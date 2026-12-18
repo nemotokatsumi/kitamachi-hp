@@ -51,6 +51,7 @@
     <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
     <script src="data/kairan.js?v=20261215"></script>
     <script src="data/news.js?v=20261215"></script>
+    <script src="data/club.js?v=20261218b"></script>
     <script src="js/news.js?v=20261206b"></script>
 </head>
 <body>
@@ -132,8 +133,8 @@
                     </div>
                 </section>
 
-                <!-- メンバー募集中（チラシは data/club.js と同じ画像。詳しくは club.html） -->
-                <section id="recruit" class="mt-12 scroll-mt-28">
+                <!-- メンバー募集中（中身は data/club.js の pickup から組み立て。pickup のあるクラブが無ければ欄ごと非表示） -->
+                <section id="recruit" class="mt-12 scroll-mt-28" hidden>
                     <div class="flex items-end justify-between mb-4 px-1">
                         <div>
                             <p class="eyebrow">MEMBERS WANTED</p>
@@ -141,26 +142,7 @@
                         </div>
                         <a href="club.html" class="inline-flex items-center gap-1 min-h-[44px] text-sm font-bold text-[var(--green)] hover:text-[var(--green-dark)]">クラブ紹介<i data-lucide="arrow-right" class="w-4 h-4"></i></a>
                     </div>
-                    <div class="grid sm:grid-cols-2 gap-4">
-                        <a href="club.html#mama-volley" class="recruit-card card overflow-hidden flex gap-4 p-4">
-                            <img src="images/club/mama-volley.jpg" alt="ママさんバレーボール部員募集のチラシ" loading="lazy" class="w-24 md:w-28 flex-none rounded-lg object-cover object-top aspect-[3/4]">
-                            <span class="min-w-0">
-                                <span class="block text-xs font-bold text-[#c2412b]">部員募集中</span>
-                                <span class="block font-round font-bold text-lg leading-snug mt-1">婦人バレーボール</span>
-                                <span class="block text-sm text-[var(--muted)] mt-2 leading-relaxed">毎週火曜 19:00〜21:00<br>仲町中学校 体育館</span>
-                                <span class="inline-flex items-center gap-1 text-sm font-bold text-[var(--green)] mt-2">くわしく見る<i data-lucide="arrow-right" class="w-4 h-4"></i></span>
-                            </span>
-                        </a>
-                        <a href="club.html#softvolley" class="recruit-card card overflow-hidden flex gap-4 p-4">
-                            <img src="images/club/softvolley.jpg" alt="少女ソフトバレーボール メンバー募集のチラシ" loading="lazy" class="w-24 md:w-28 flex-none rounded-lg object-cover object-top aspect-[3/4]">
-                            <span class="min-w-0">
-                                <span class="block text-xs font-bold text-[#c2412b]">メンバー募集中（小1〜6年）</span>
-                                <span class="block font-round font-bold text-lg leading-snug mt-1">少女ソフトバレーボール</span>
-                                <span class="block text-sm text-[var(--muted)] mt-2 leading-relaxed">毎週土曜 17:00〜19:00<br>毎週日曜 13:00〜15:00<br>仲町小学校 体育館</span>
-                                <span class="inline-flex items-center gap-1 text-sm font-bold text-[var(--green)] mt-2">くわしく見る<i data-lucide="arrow-right" class="w-4 h-4"></i></span>
-                            </span>
-                        </a>
-                    </div>
+                    <div id="recruit-list" class="grid sm:grid-cols-2 gap-4"></div>
                 </section>
 
                 <!-- 今月の予定 -->
@@ -299,7 +281,26 @@
             document.getElementById('gomi-card').hidden = false;
         }
 
+        // メンバー募集中：data/club.js で pickup のあるクラブをカードで表示（無ければ欄ごと隠したまま）
+        function renderRecruit() {
+            const clubs = (window.KITAMACHI_CLUB || []).filter(c => c.pickup);
+            if (!clubs.length) return;
+            const esc = s => String(s).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+            document.getElementById('recruit-list').innerHTML = clubs.map(c => `
+                <a href="club.html#${esc(c.id)}" class="recruit-card card overflow-hidden flex gap-4 p-4">
+                    ${c.flyer ? `<img src="${esc(c.flyer)}" alt="${esc(c.pickup.alt || c.name + 'のチラシ')}" loading="lazy" class="w-24 md:w-28 flex-none rounded-lg object-cover object-top aspect-[3/4]">` : ''}
+                    <span class="min-w-0">
+                        <span class="block text-xs font-bold text-[#c2412b]">${esc(c.pickup.label || c.recruit || 'メンバー募集中')}</span>
+                        <span class="block font-round font-bold text-lg leading-snug mt-1">${esc(c.name)}</span>
+                        <span class="block text-sm text-[var(--muted)] mt-2 leading-relaxed">${(c.pickup.lines || []).map(esc).join('<br>')}</span>
+                        <span class="inline-flex items-center gap-1 text-sm font-bold text-[var(--green)] mt-2">くわしく見る<i data-lucide="arrow-right" class="w-4 h-4"></i></span>
+                    </span>
+                </a>`).join('');
+            document.getElementById('recruit').hidden = false;
+        }
+
         window.addEventListener('DOMContentLoaded', () => {
+            renderRecruit(); // アイコンを描く前に組み立てる
             if (window.lucide) lucide.createIcons();
             setupMonthly();
             setupKairan();
