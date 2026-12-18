@@ -10,6 +10,12 @@ window.KITAMACHI_BUKAI = [
     { id: 'seishonen', name: '青少年部／子ども会', icon: 'smile' }
 ];
 
+// 部の資料（予定表など。部のページの「資料」に並びます。並び順のまま表示）
+// bu: 上の id / title: 題名 / note: 題名の下の説明（省略可） / url: PDFのパス（pdfs/部の名前/ に置く）
+window.KITAMACHI_BUKAI_DOCS = [
+    { bu: 'eisei', title: '公園清掃予定表（2026年4月〜2027年3月）', note: '西川口四丁目公園・北町公園の清掃日と担当の班', url: 'pdfs/eisei/2026-koen-seisou-yoteihyo.pdf' }
+];
+
 // 活動報告（新しいものを先頭に追加してください）
 // bu: 上の id / date: 'YYYY.MM.DD' / photos: 画像のパス（images/katsudo/ に置く。省略可）
 // 防災部の「防災だより」は data/kairan.js から自動で一覧になるので、ここに書かなくてOK

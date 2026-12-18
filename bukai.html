@@ -49,7 +49,7 @@
     </style>
     <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
     <script src="data/kairan.js?v=20261215"></script>
-    <script src="data/katsudo.js?v=20261215c"></script>
+    <script src="data/katsudo.js?v=20261218"></script>
     <script src="data/bousai.js?v=20261218"></script>
 </head>
 <body>
@@ -102,23 +102,28 @@
             return i;
         }
 
+        // PDF 1件の行（題名・その下の小さな説明・PDFバッジ。新しいタブで開く）
+        function docItem(title, url, sub) {
+            const a = el('a', 'doc is-pdf');
+            a.href = url;
+            a.target = '_blank';
+            a.rel = 'noopener noreferrer';
+            const ico = el('span', 'ico');
+            ico.appendChild(icon('file-text'));
+            const body = el('span', 'flex-1 min-w-0');
+            body.append(el('span', 'block font-bold text-sm md:text-base leading-snug', title), el('span', 'block text-xs text-[var(--muted)] mt-0.5', sub));
+            a.append(ico, body, el('span', 'badge', 'PDF'));
+            const li = el('li');
+            li.appendChild(a);
+            return li;
+        }
+
         // 防災部：回覧に入っている「防災だより」を新しい順に並べ、そのあとにバックナンバー（data/bousai.js）を続ける
         function bousaiList() {
             const list = el('ul', 'card p-2');
             const seen = {};
             function add(title, url, sub) {
-                const a = el('a', 'doc is-pdf');
-                a.href = url;
-                a.target = '_blank';
-                a.rel = 'noopener noreferrer';
-                const ico = el('span', 'ico');
-                ico.appendChild(icon('file-text'));
-                const body = el('span', 'flex-1 min-w-0');
-                body.append(el('span', 'block font-bold text-sm md:text-base leading-snug', title), el('span', 'block text-xs text-[var(--muted)] mt-0.5', sub));
-                a.append(ico, body, el('span', 'badge', 'PDF'));
-                const li = el('li');
-                li.appendChild(a);
-                list.appendChild(li);
+                list.appendChild(docItem(title, url, sub));
             }
             (window.KITAMACHI_KAIRAN || []).forEach(month => {
                 month.groups.forEach(group => group.items.forEach(item => {
@@ -237,6 +242,14 @@
                 const fold = foldBox('過去の活動を見る（' + (own.length - SHOW_LATEST) + '件）');
                 own.slice(SHOW_LATEST).forEach(post => fold.inner.appendChild(postCard(post)));
                 body.appendChild(fold.box);
+            }
+            // 部の資料（data/katsudo.js の KITAMACHI_BUKAI_DOCS）
+            const buDocs = (window.KITAMACHI_BUKAI_DOCS || []).filter(doc => doc.bu === bu.id);
+            if (buDocs.length) {
+                body.appendChild(el('h3', 'text-sm font-bold text-[var(--muted)] px-1 pt-2', '資料'));
+                const docList = el('ul', 'card p-2');
+                buDocs.forEach(doc => docList.appendChild(docItem(doc.title, doc.url, doc.note || '')));
+                body.appendChild(docList);
             }
             if (bu.id === 'bousai') {
                 const docs = bousaiList();
