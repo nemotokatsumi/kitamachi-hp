@@ -27,6 +27,8 @@
         .menu-item.is-soon .ico { background: #f1f2ee; color: #a3aca6; }
         .soon { font-size: .65rem; font-weight: 700; color: #8a958e; background: #f1f2ee; border-radius: 999px; padding: .15rem .55rem; white-space: nowrap; }
         .tile { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .6rem; height: 100%; min-height: 7.5rem; padding: 1rem .6rem; border-radius: 1rem; background: #fafbf7; text-align: center; font-weight: 700; font-size: .85rem; line-height: 1.4; color: var(--ink); transition: background .2s, transform .2s, box-shadow .2s; }
+        .recruit-card { transition: transform .2s, box-shadow .2s; }
+        .recruit-card:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(31,42,36,.1); }
         a.tile:hover { background: var(--cream); transform: translateY(-2px); box-shadow: 0 6px 16px rgba(31,42,36,.08); }
         .tile .ico { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: .9rem; background: #fff4c2; color: #8a6a00; }
         .tile .ico svg { width: 1.3rem; height: 1.3rem; }
@@ -109,9 +111,10 @@
                     <li><a class="tile" href="#calendar"><span class="ico"><i data-lucide="calendar-days"></i></span><span class="label">年間行事一覧</span></a></li>
                     <li><a class="tile" href="kairan.html"><span class="ico"><i data-lucide="file-text"></i></span><span class="label"><span id="kairan-month">最新</span>の回覧／配布書類</span></a></li>
                     <li><a class="tile" href="bukai.html"><span class="ico"><i data-lucide="megaphone"></i></span><span class="label">お知らせ／各部の活動紹介</span></a></li>
-                    <li><span class="tile is-soon"><span class="ico"><i data-lucide="users"></i></span><span class="label">クラブ／サークル紹介</span><span class="soon">準備中</span></span></li>
+                    <li><a class="tile" href="club.html"><span class="ico"><i data-lucide="users"></i></span><span class="label">クラブ／サークル紹介</span></a></li>
                     <li><span class="tile is-soon"><span class="ico"><i data-lucide="store"></i></span><span class="label">地域のお店／会社紹介</span><span class="soon">準備中</span></span></li>
                     <li><a class="tile" href="#join"><span class="ico"><i data-lucide="heart-handshake"></i></span><span class="label">町会加入のお願い</span></a></li>
+                    <li><span class="tile is-soon"><span class="ico"><i data-lucide="fire-extinguisher"></i></span><span class="label">地元消防団の活動</span><span class="soon">準備中</span></span></li>
                 </ul>
             </nav>
 
@@ -126,6 +129,37 @@
                             <p class="p-10 text-center text-[var(--muted)] animate-pulse">お知らせを表示しています...</p>
                         </div>
                         <a href="news.html" class="flex items-center justify-end gap-1 min-h-[52px] px-5 md:px-6 border-t border-black/5 text-sm font-bold text-[var(--green)] hover:bg-[#fafbf7] hover:text-[var(--green-dark)] transition">すべてのお知らせを見る<i data-lucide="arrow-right" class="w-4 h-4"></i></a>
+                    </div>
+                </section>
+
+                <!-- メンバー募集中（チラシは data/club.js と同じ画像。詳しくは club.html） -->
+                <section id="recruit" class="mt-12 scroll-mt-28">
+                    <div class="flex items-end justify-between mb-4 px-1">
+                        <div>
+                            <p class="eyebrow">MEMBERS WANTED</p>
+                            <h2 class="font-round font-bold text-2xl md:text-3xl mt-1">メンバー募集中</h2>
+                        </div>
+                        <a href="club.html" class="inline-flex items-center gap-1 min-h-[44px] text-sm font-bold text-[var(--green)] hover:text-[var(--green-dark)]">クラブ紹介<i data-lucide="arrow-right" class="w-4 h-4"></i></a>
+                    </div>
+                    <div class="grid sm:grid-cols-2 gap-4">
+                        <a href="club.html#mama-volley" class="recruit-card card overflow-hidden flex gap-4 p-4">
+                            <img src="images/club/mama-volley.jpg" alt="ママさんバレーボール部員募集のチラシ" loading="lazy" class="w-24 md:w-28 flex-none rounded-lg object-cover object-top aspect-[3/4]">
+                            <span class="min-w-0">
+                                <span class="block text-xs font-bold text-[#c2412b]">部員募集中</span>
+                                <span class="block font-round font-bold text-lg leading-snug mt-1">婦人バレーボール</span>
+                                <span class="block text-sm text-[var(--muted)] mt-2 leading-relaxed">毎週火曜 19:00〜21:00<br>仲町中学校 体育館</span>
+                                <span class="inline-flex items-center gap-1 text-sm font-bold text-[var(--green)] mt-2">くわしく見る<i data-lucide="arrow-right" class="w-4 h-4"></i></span>
+                            </span>
+                        </a>
+                        <a href="club.html#softvolley" class="recruit-card card overflow-hidden flex gap-4 p-4">
+                            <img src="images/club/softvolley.jpg" alt="少女ソフトバレーボール メンバー募集のチラシ" loading="lazy" class="w-24 md:w-28 flex-none rounded-lg object-cover object-top aspect-[3/4]">
+                            <span class="min-w-0">
+                                <span class="block text-xs font-bold text-[#c2412b]">メンバー募集中（小1〜6年）</span>
+                                <span class="block font-round font-bold text-lg leading-snug mt-1">少女ソフトバレーボール</span>
+                                <span class="block text-sm text-[var(--muted)] mt-2 leading-relaxed">毎週土曜 17:00〜19:00<br>毎週日曜 13:00〜15:00<br>仲町小学校 体育館</span>
+                                <span class="inline-flex items-center gap-1 text-sm font-bold text-[var(--green)] mt-2">くわしく見る<i data-lucide="arrow-right" class="w-4 h-4"></i></span>
+                            </span>
+                        </a>
                     </div>
                 </section>
 
@@ -212,6 +246,11 @@
                 <p class="eyebrow !text-[#9fd8b4]">JOIN US</p>
                 <p class="font-round font-bold text-lg text-white mt-1">町会への加入のお願い</p>
                 <p class="text-sm mt-2 leading-relaxed">加入に関するお問い合わせは、近隣の班長、または<a href="https://docs.google.com/forms/d/e/1FAIpQLSd5cmWtEx2Igl8TtiUhT5lwukMirJedZICMxnvUqI52JpA1Uw/viewform" target="_blank" rel="noopener noreferrer" class="underline text-white hover:text-[#9fd8b4]">お問い合わせフォーム</a>からご連絡ください。</p>
+                <ul class="mt-4 space-y-2 text-sm">
+                    <li><a href="pdfs/join/kanyu-annai.pdf" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 min-h-[44px] px-4 py-2 rounded-xl bg-white/10 text-white hover:bg-white/20 transition"><i data-lucide="file-text" class="w-4 h-4 flex-none"></i><span class="flex-1">町会・自治会加入のご案内</span><span class="text-[10px] font-bold">PDF</span></a></li>
+                    <li><a href="pdfs/join/kanyu-annai-tagengo.pdf" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 min-h-[44px] px-4 py-2 rounded-xl bg-white/10 text-white hover:bg-white/20 transition"><i data-lucide="languages" class="w-4 h-4 flex-none"></i><span class="flex-1">加入のご案内（多言語：韓国語・中国語・英語）</span><span class="text-[10px] font-bold">PDF</span></a></li>
+                    <li><a href="pdfs/join/katsudo-annai.pdf" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 min-h-[44px] px-4 py-2 rounded-xl bg-white/10 text-white hover:bg-white/20 transition"><i data-lucide="book-open" class="w-4 h-4 flex-none"></i><span class="flex-1">町会活動案内</span><span class="text-[10px] font-bold">PDF・約11MB</span></a></li>
+                </ul>
             </div>
         </div>
         <p class="text-center text-[10px] tracking-widest pb-8 text-white/40">&copy; 2026 NISHIKAWAGUCHI KITAMACHI CHOKAI</p>

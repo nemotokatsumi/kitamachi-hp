@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>クラブ／サークル紹介 | 西川口 北町町会</title>
+    <meta name="theme-color" content="#2f7d4f">
+    <meta name="description" content="西川口北町町会のソフトボール・婦人バレーボール・少女ソフトバレーボール・卓球・ミニテニスなどのクラブを紹介しています。">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Zen+Maru+Gothic:wght@500;700&display=swap');
+        :root { --green: #2f7d4f; --green-dark: #1d5236; --green-soft: #e8f3ec; --cream: #fffbea; --sky: #eaf6fb; --ink: #1f2a24; --muted: #66736b; }
+        body { font-family: 'Noto Sans JP', sans-serif; background: #f5f6f1; color: var(--ink); -webkit-font-smoothing: antialiased; }
+        .font-round { font-family: 'Zen Maru Gothic', 'Noto Sans JP', sans-serif; }
+        .card { background: #fff; border-radius: 1.25rem; box-shadow: 0 1px 2px rgba(31,42,36,.04), 0 8px 24px rgba(31,42,36,.06); }
+        .eyebrow { font-size: .7rem; font-weight: 700; letter-spacing: .2em; color: var(--green); }
+        .doc { display: flex; align-items: center; gap: .9rem; min-height: 60px; padding: .75rem 1rem; border-radius: 1rem; transition: background .2s; }
+        .doc:hover { background: var(--cream); }
+        .doc .ico { flex: none; display: grid; place-items: center; width: 2.4rem; height: 2.4rem; border-radius: .8rem; }
+        .doc .ico svg { width: 1.15rem; height: 1.15rem; }
+        .doc.is-pdf .ico { background: #fde8e4; color: #b4412b; }
+        .doc.is-link .ico { background: #d9f0f8; color: #1b6f8c; }
+        .badge { font-size: .65rem; font-weight: 700; border-radius: 999px; padding: .1rem .55rem; white-space: nowrap; }
+        .is-pdf .badge { background: #fde8e4; color: #9a3522; }
+        .is-link .badge { background: #d9f0f8; color: #155a72; }
+        .month-chip { display: inline-flex; align-items: center; min-height: 40px; padding: .4rem 1rem; border-radius: 999px; font-size: .85rem; font-weight: 700; background: #fff; border: 1px solid rgba(0,0,0,.08); }
+        .month-chip:hover { background: var(--green-soft); }
+        .bu-chip { gap: .4rem; }
+        .bu-chip svg { width: 1rem; height: 1rem; color: var(--green); }
+        .bu-ico { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: .9rem; background: #fff4c2; color: #8a6a00; flex: none; }
+        .bu-ico svg { width: 1.25rem; height: 1.25rem; }
+        .bu-chip[aria-pressed="true"] { background: var(--green); border-color: var(--green); color: #fff; }
+        .bu-chip[aria-pressed="true"] svg { color: #fff; }
+        .photos { display: grid; grid-template-columns: repeat(2, 1fr); gap: .5rem; }
+        @media (min-width: 768px) { .photos { grid-template-columns: repeat(4, 1fr); } }
+        .photo-btn { position: relative; display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; border-radius: .75rem; overflow: hidden; }
+        .photo-btn img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; transition: transform .2s; }
+        .photo-btn:hover img { transform: scale(1.03); }
+        .photo-more { position: absolute; inset: 0; display: grid; place-items: center; background: rgba(0,0,0,.5); color: #fff; font-size: 1.5rem; font-weight: 700; }
+        #viewer { position: fixed; inset: 0; z-index: 50; background: rgba(10,14,12,.92); display: flex; align-items: center; justify-content: center; }
+        #viewer[hidden] { display: none; }
+        #viewer img { max-width: 92vw; max-height: 80vh; object-fit: contain; border-radius: .5rem; }
+        .viewer-btn { position: absolute; display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: 999px; background: rgba(255,255,255,.15); color: #fff; }
+        .viewer-btn:hover { background: rgba(255,255,255,.3); }
+        .viewer-btn svg { width: 1.5rem; height: 1.5rem; }
+        .fold > summary { list-style: none; }
+        .fold > summary::-webkit-details-marker { display: none; }
+        .fold[open] .fold-ico { transform: rotate(180deg); }
+        .club-flyer { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; border-radius: .9rem; overflow: hidden; box-shadow: 0 2px 10px rgba(31,42,36,.12); }
+        .club-flyer img { display: block; width: 100%; height: auto; transition: transform .2s; }
+        .club-flyer:hover img { transform: scale(1.02); }
+        .recruit { display: inline-flex; align-items: center; font-size: .7rem; font-weight: 700; border-radius: 999px; padding: .15rem .65rem; background: #e0543a; color: #fff; }
+    </style>
+    <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+    <script src="data/club.js?v=20261218"></script>
+</head>
+<body>
+    <header class="sticky top-0 z-40 bg-white/85 backdrop-blur border-b border-black/5">
+        <div class="max-w-4xl mx-auto flex items-center gap-3 px-4 py-3 md:py-4">
+            <a href="index.html" class="flex items-center gap-3" aria-label="西川口 北町町会 トップへ">
+                <span class="grid place-items-center w-9 h-9 md:w-10 md:h-10 rounded-xl bg-[var(--green)] text-white font-round font-bold">北</span>
+                <span>
+                    <span class="block font-round font-bold text-lg md:text-xl leading-tight">西川口 北町町会</span>
+                    <span class="block text-[11px] md:text-xs text-[var(--muted)]">みんなでつくる 安心・安全な北町</span>
+                </span>
+            </a>
+            <a href="index.html" class="ml-auto inline-flex items-center gap-1 min-h-[44px] px-3 text-sm font-bold text-[var(--green)] hover:text-[var(--green-dark)]"><i data-lucide="arrow-left" class="w-4 h-4"></i>トップへ</a>
+        </div>
+    </header>
+
+    <main class="max-w-4xl mx-auto px-4 py-10">
+        <p class="eyebrow px-1">CLUBS</p>
+        <h1 class="font-round font-bold text-2xl md:text-3xl mt-1 px-1">クラブ／サークル紹介</h1>
+        <p class="text-sm text-[var(--muted)] mt-3 px-1 leading-relaxed">北町町会のクラブ・サークルをご紹介します。下のボタンで見たいクラブを選んでください。</p>
+        <nav id="club-nav" class="flex flex-wrap gap-2 mt-6 px-1" aria-label="クラブの一覧"></nav>
+        <div id="club-list" class="mt-8"></div>
+    </main>
+
+    <!-- 画像の拡大表示 -->
+    <div id="viewer" hidden role="dialog" aria-modal="true" aria-label="画像の拡大表示">
+        <img id="viewer-img" alt="">
+        <p id="viewer-count" class="absolute top-4 left-1/2 -translate-x-1/2 text-sm font-bold text-white/80"></p>
+        <button type="button" id="viewer-close" class="viewer-btn top-3 right-3" aria-label="閉じる"><i data-lucide="x"></i></button>
+        <button type="button" id="viewer-prev" class="viewer-btn left-2 md:left-6 top-1/2 -translate-y-1/2" aria-label="前の画像"><i data-lucide="chevron-left"></i></button>
+        <button type="button" id="viewer-next" class="viewer-btn right-2 md:right-6 top-1/2 -translate-y-1/2" aria-label="次の画像"><i data-lucide="chevron-right"></i></button>
+    </div>
+
+    <footer class="mt-10 bg-[#163d29] text-white/50">
+        <p class="text-center text-[10px] tracking-widest py-8">&copy; 2026 NISHIKAWAGUCHI KITAMACHI CHOKAI</p>
+    </footer>
+
+    <script>
+        function el(tag, className, text) {
+            const node = document.createElement(tag);
+            if (className) node.className = className;
+            if (text) node.textContent = text;
+            return node;
+        }
+
+        function icon(name, className) {
+            const i = document.createElement('i');
+            i.setAttribute('data-lucide', name);
+            if (className) i.setAttribute('class', className);
+            return i;
+        }
+
+        // 写真の拡大表示（左右でめくれる）
+        const viewer = { list: [], index: 0, title: '' };
+        function showPhoto(index) {
+            const n = viewer.list.length;
+            viewer.index = (index + n) % n;
+            const img = document.getElementById('viewer-img');
+            img.src = viewer.list[viewer.index];
+            img.alt = viewer.title + '（' + (viewer.index + 1) + '枚目）';
+            document.getElementById('viewer-count').textContent = (viewer.index + 1) + ' / ' + n;
+            const many = n > 1;
+            document.getElementById('viewer-prev').hidden = !many;
+            document.getElementById('viewer-next').hidden = !many;
+        }
+        function openViewer(list, index, title) {
+            viewer.list = list;
+            viewer.title = title;
+            showPhoto(index);
+            document.getElementById('viewer').hidden = false;
+            document.body.style.overflow = 'hidden';
+            document.getElementById('viewer-close').focus();
+        }
+        function closeViewer() {
+            document.getElementById('viewer').hidden = true;
+            document.body.style.overflow = '';
+        }
+        function setupViewer() {
+            const box = document.getElementById('viewer');
+            document.getElementById('viewer-close').addEventListener('click', closeViewer);
+            document.getElementById('viewer-prev').addEventListener('click', () => showPhoto(viewer.index - 1));
+            document.getElementById('viewer-next').addEventListener('click', () => showPhoto(viewer.index + 1));
+            box.addEventListener('click', e => { if (e.target === box) closeViewer(); });
+            document.addEventListener('keydown', e => {
+                if (box.hidden) return;
+                if (e.key === 'Escape') closeViewer();
+                if (e.key === 'ArrowLeft') showPhoto(viewer.index - 1);
+                if (e.key === 'ArrowRight') showPhoto(viewer.index + 1);
+            });
+            let startX = null;
+            box.addEventListener('touchstart', e => { startX = e.touches[0].clientX; }, { passive: true });
+            box.addEventListener('touchend', e => {
+                if (startX === null) return;
+                const dx = e.changedTouches[0].clientX - startX;
+                if (Math.abs(dx) > 40) showPhoto(viewer.index + (dx < 0 ? 1 : -1));
+                startX = null;
+            });
+        }
+
+        // クラブごとの中身
+        function clubSection(club) {
+            const section = el('section');
+            section.id = 'panel-' + club.id;
+            const title = el('div', 'flex flex-wrap items-center gap-3 px-1');
+            const ico = el('span', 'bu-ico');
+            ico.appendChild(icon(club.icon));
+            title.append(ico, el('h2', 'font-round font-bold text-xl md:text-2xl', club.name));
+            if (club.recruit) title.appendChild(el('span', 'recruit', club.recruit));
+            section.appendChild(title);
+
+            const body = el('div', 'mt-4');
+            if (!club.lead && !club.flyer) {
+                body.appendChild(el('p', 'card p-6 text-sm text-center text-[var(--muted)]', '紹介は準備中です。'));
+                section.appendChild(body);
+                return section;
+            }
+            const card = el('article', 'card p-5 md:p-6 grid md:grid-cols-5 gap-6 items-start');
+            const text = el('div', club.flyer ? 'md:col-span-3' : 'md:col-span-5');
+            if (club.title) text.appendChild(el('h3', 'font-round font-bold text-lg', club.title));
+            if (club.lead) text.appendChild(el('p', 'text-sm leading-relaxed mt-3 whitespace-pre-line', club.lead));
+            if (club.schedule && club.schedule.length) {
+                const dl = el('dl', 'mt-4 rounded-xl bg-[var(--green-soft)] p-4 text-sm space-y-2');
+                club.schedule.forEach(row => {
+                    const line = el('div', 'flex flex-col sm:flex-row sm:gap-3');
+                    line.append(el('dt', 'font-bold text-[var(--green-dark)] sm:w-32 flex-none', row[0]), el('dd', '', row[1]));
+                    dl.appendChild(line);
+                });
+                text.appendChild(dl);
+            }
+            if (club.form) {
+                const a = el('a', 'mt-5 inline-flex items-center gap-2 min-h-[48px] px-6 py-3 rounded-full bg-[var(--green)] text-white font-bold text-sm hover:bg-[var(--green-dark)] transition');
+                a.href = club.form.url;
+                a.target = '_blank';
+                a.rel = 'noopener noreferrer';
+                a.append(icon('clipboard-pen', 'w-4 h-4'), document.createTextNode(club.form.label));
+                text.appendChild(a);
+                text.appendChild(el('p', 'text-xs text-[var(--muted)] mt-2', 'Googleフォームが新しいタブで開きます。'));
+            }
+            card.appendChild(text);
+            if (club.flyer) {
+                const side = el('div', 'md:col-span-2');
+                const button = el('button', 'club-flyer');
+                button.type = 'button';
+                button.setAttribute('aria-label', 'チラシを大きく見る');
+                const img = el('img');
+                img.src = club.flyer;
+                img.alt = (club.title || club.name) + 'のチラシ';
+                img.loading = 'lazy';
+                button.appendChild(img);
+                button.addEventListener('click', () => openViewer([club.flyer], 0, (club.title || club.name) + 'のチラシ'));
+                side.append(button, el('p', 'text-xs text-[var(--muted)] mt-2 text-center', 'チラシを押すと大きく見られます'));
+                card.appendChild(side);
+            }
+            body.appendChild(card);
+            section.appendChild(body);
+            return section;
+        }
+
+        // クラブのボタンで1つだけを表示する（URLの #mama-volley などでも選べる）
+        function render() {
+            const nav = document.getElementById('club-nav');
+            const list = document.getElementById('club-list');
+            const clubs = window.KITAMACHI_CLUB || [];
+            const chips = {};
+            const panels = {};
+            const first = clubs.find(c => c.lead || c.flyer) || clubs[0];
+
+            function select(id, updateUrl) {
+                if (!panels[id]) id = first.id;
+                clubs.forEach(club => {
+                    chips[club.id].setAttribute('aria-pressed', club.id === id ? 'true' : 'false');
+                    panels[club.id].hidden = club.id !== id;
+                });
+                if (updateUrl) history.replaceState(null, '', '#' + id);
+            }
+
+            clubs.forEach(club => {
+                const chip = el('button', 'month-chip bu-chip');
+                chip.type = 'button';
+                chip.setAttribute('aria-controls', 'panel-' + club.id);
+                chip.append(icon(club.icon), document.createTextNode(club.name));
+                chip.addEventListener('click', () => select(club.id, true));
+                chips[club.id] = chip;
+                nav.appendChild(chip);
+
+                panels[club.id] = clubSection(club);
+                list.appendChild(panels[club.id]);
+            });
+            select(location.hash.slice(1), false);
+            window.addEventListener('hashchange', () => select(location.hash.slice(1), false));
+            setupViewer();
+            if (window.lucide) lucide.createIcons();
+        }
+
+        window.addEventListener('DOMContentLoaded', render);
+    </script>
+</body>
+</html>
