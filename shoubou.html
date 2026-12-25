@@ -52,7 +52,7 @@
         .fold[open] .fold-ico { transform: rotate(180deg); }
     </style>
     <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
-    <script src="data/shoubou.js?v=20261226"></script>
+    <script src="data/shoubou.js?v=20261226b"></script>
 </head>
 <body>
     <header class="sticky top-0 z-40 bg-white/85 backdrop-blur border-b border-black/5">
@@ -208,6 +208,12 @@
                 });
                 card.appendChild(photos);
             }
+            // カードの中の資料（PDF）
+            if (post.docs && post.docs.length) {
+                const docList = el('ul', 'mt-4 -mx-2');
+                post.docs.forEach(doc => docList.appendChild(docItem(doc.title, doc.url, doc.note || '')));
+                card.appendChild(docList);
+            }
             return card;
         }
 
@@ -222,7 +228,7 @@
             return { box, inner };
         }
 
-        // 消防団のページ：固定の内容 → 活動報告（新しい順、4件目以降は折りたたみ）→ 資料
+        // 消防団のページ：固定の内容（団員募集。資料PDFもこの中）→ 活動報告（新しい順、4件目以降は折りたたみ）
         function render() {
             const posts = window.KITAMACHI_SHOUBOU || [];
             const body = el('div', 'space-y-4');
@@ -232,13 +238,6 @@
                 const fold = foldBox('過去の活動を見る（' + (posts.length - SHOW_LATEST) + '件）');
                 posts.slice(SHOW_LATEST).forEach(post => fold.inner.appendChild(postCard(post)));
                 body.appendChild(fold.box);
-            }
-            const docs = window.KITAMACHI_SHOUBOU_DOCS || [];
-            if (docs.length) {
-                body.appendChild(el('h3', 'text-sm font-bold text-[var(--muted)] px-1 pt-2', '資料'));
-                const docList = el('ul', 'card p-2');
-                docs.forEach(doc => docList.appendChild(docItem(doc.title, doc.url, doc.note || '')));
-                body.appendChild(docList);
             }
             if (!body.children.length) body.appendChild(el('p', 'card p-6 text-sm text-center text-[var(--muted)]', '活動報告は準備中です。'));
             document.getElementById('shoubou-list').appendChild(body);

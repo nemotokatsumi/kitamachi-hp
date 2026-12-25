@@ -3,8 +3,9 @@
 
 // ページの一番上に固定して出す内容（団員募集など）。募集が終わったら消す
 // label: 見出しの横の赤い文字 / title / text / photos（押すと拡大。images/shoubou/ に置く）
+// docs: カードの中に出す資料PDF [{ title, note, url }]（PDFは pdfs/shoubou/ に置く。省略可）
 window.KITAMACHI_SHOUBOU_PINNED = [
-    { label: '団員募集中', title: '消防団員を募集しています', text: '「自らのまちは自ら守る」。地域の安全と安心を守るため、一緒に活動しませんか。\n市内在住の18歳以上で健康なかた（性別・職業不問）が対象です。\n\n問い合わせ：川口市消防局 消防総務課 消防団係 048-261-8102', photos: ['images/shoubou/boshu-1.jpg', 'images/shoubou/boshu-2.jpg'] }
+    { label: '団員募集中', title: '消防団員を募集しています', text: '「自らのまちは自ら守る」。地域の安全と安心を守るため、一緒に活動しませんか。\n市内在住の18歳以上で健康なかた（性別・職業不問）が対象です。\n\n問い合わせ：川口市消防局 消防総務課 消防団係 048-261-8102', photos: ['images/shoubou/boshu-1.jpg', 'images/shoubou/boshu-2.jpg'], docs: [{ title: '消防団について（2026年12月）', note: '消防団の歴史・しくみ・活動の紹介（仲町小学校3年生向けの資料）', url: 'pdfs/shoubou/shoubou-dan-shiryo-2026-12.pdf' }] }
 ];
 
 // 活動報告（新しいものを先頭に追加してください）
@@ -19,9 +20,4 @@ window.KITAMACHI_SHOUBOU = [
     { date: '2026.10.17', title: '川口市小学生消防体験教室', text: '10月17日（土）13時30分〜17時、北町地区内にある川口市消防局南消防署にて「川口市小学生消防体験教室」が開催されました。\n市内在住の小学5・6年生23名が各種訓練を体験し、第2支団もサポートを行いました。', links: [{ label: '川口市ホームページ（開催報告）', url: 'https://www.city.kawaguchi.lg.jp/soshiki/05010/020/event/49711.html' }], photos: ['images/katsudo/2026-10-17-taiken-1.jpg', 'images/katsudo/2026-10-17-taiken-2.jpg', 'images/katsudo/2026-10-17-taiken-3.jpg', 'images/katsudo/2026-10-17-taiken-4.jpg'] },
     { date: '2026.09.27', title: 'たたら祭り 消防特別警戒', text: '9月26日（土）〜27日（日）の2日間、川口オートレース場で「第46回たたら祭り」が開催されました。\n消防団第2支団は、最終日の27日（日）の15時から20時までを担当し、来場者の安全確保のため、消防特別警戒として場内警備を行いました。', links: [{ label: 'たたら祭り 公式サイト', url: 'https://www.tatara-matsuri.com/' }], photos: ['images/katsudo/2026-09-27-tatara-1.jpg', 'images/katsudo/2026-09-27-tatara-2.jpg', 'images/katsudo/2026-09-27-tatara-3.jpg', 'images/katsudo/2026-09-27-tatara-4.jpg', 'images/katsudo/2026-09-27-tatara-5.jpg', 'images/katsudo/2026-09-27-tatara-6.jpg', 'images/katsudo/2026-09-27-tatara-7.jpg'] },
     { id: 'dezome-2026', date: '2026.01.18', title: '川口市消防出初式（2026年）', text: '1月18日（日）、「川口市消防出初式」が行われ、第2支団も参加しました。\n各分団の消防車がそろい、一斉放水やはしご車を使った救助の演習などが行われました。', photos: ['images/katsudo/2026-01-18-dezome-1.jpg', 'images/katsudo/2026-01-18-dezome-2.jpg', 'images/katsudo/2026-01-18-dezome-3.jpg', 'images/katsudo/2026-01-18-dezome-4.jpg', 'images/katsudo/2026-01-18-dezome-5.jpg', 'images/katsudo/2026-01-18-dezome-6.jpg'] }
-];
-
-// 資料（PDF。pdfs/shoubou/ に置く） title: 題名 / note: 題名の下の説明（省略可）
-window.KITAMACHI_SHOUBOU_DOCS = [
-    { title: '消防団について（2026年12月）', note: '消防団の歴史・しくみ・活動の紹介（仲町小学校3年生向けの資料）', url: 'pdfs/shoubou/shoubou-dan-shiryo-2026-12.pdf' }
 ];
