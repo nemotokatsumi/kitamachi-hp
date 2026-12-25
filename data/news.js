@@ -1,6 +1,7 @@
 // 新着情報（新しい日付が上に並びます。上に追加していけばOK）
 // link は省略可。サイト内のページ・PDFは相対パス、外部サイトは https:// から
 window.KITAMACHI_NEWS = [
+    { date: '2026.12.26', category: '衛生', content: '衛生部：11/15（日）の全市一斉クリーンタウン作戦の様子を掲載しました（写真6枚）', link: 'bukai.html#eisei' },
     { date: '2026.12.26', category: '消防団', content: '消防団（第2支団）の活動報告7件と団員募集を掲載しました。1/17（日）は川口市消防出初式です', link: 'shoubou.html' },
     { date: '2026.12.15', category: '防犯', content: '防犯部：12/15（火）の歳末パトロールの様子を掲載しました（写真7枚）', link: 'bukai.html#bouhan' },
     { date: '2026.12.06', category: '回覧', content: '12月の回覧・配布書類を掲載しました（防災だより・はたちの祝い・ごみ収集日カレンダーほか）', link: 'kairan.html#m2026-12' },
