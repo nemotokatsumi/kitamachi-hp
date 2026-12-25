@@ -3,9 +3,10 @@
 
 // ページの一番上に固定して出す内容（団員募集など）。募集が終わったら消す
 // label: 見出しの横の赤い文字 / title / text / photos（押すと拡大。images/shoubou/ に置く）
+// pickup: トップの「メンバー募集中」欄にも出すときの内容（label / name / lines：日時などを1行ずつ / image：サムネイル / imagePos：'left' で画像の左端を見せる / alt）。外すときは pickup を消す
 // docs: カードの中に出す資料PDF [{ title, note, url }]（PDFは pdfs/shoubou/ に置く。省略可）
 window.KITAMACHI_SHOUBOU_PINNED = [
-    { label: '団員募集中', title: '消防団員を募集しています', text: '「自らのまちは自ら守る」。地域の安全と安心を守るため、一緒に活動しませんか。\n市内在住の18歳以上で健康なかた（性別・職業不問）が対象です。\n\n問い合わせ：川口市消防局 消防総務課 消防団係 048-261-8102', photos: ['images/shoubou/boshu-1.jpg', 'images/shoubou/boshu-2.jpg'], docs: [{ title: '消防団について（2026年12月）', note: '消防団の歴史・しくみ・活動の紹介（仲町小学校3年生向けの資料）', url: 'pdfs/shoubou/shoubou-dan-shiryo-2026-12.pdf' }] }
+    { label: '団員募集中', title: '消防団員を募集しています', text: '「自らのまちは自ら守る」。地域の安全と安心を守るため、一緒に活動しませんか。\n市内在住の18歳以上で健康なかた（性別・職業不問）が対象です。\n\n問い合わせ：川口市消防局 消防総務課 消防団係 048-261-8102', photos: ['images/shoubou/boshu-1.jpg', 'images/shoubou/boshu-2.jpg'], pickup: { label: '団員募集中', name: '消防団（第2支団）', lines: ['市内在住の18歳以上', '性別・職業不問'], image: 'images/shoubou/boshu-2.jpg', imagePos: 'left', alt: '消防団員募集のチラシ' }, docs: [{ title: '消防団について（2026年12月）', note: '消防団の歴史・しくみ・活動の紹介（仲町小学校3年生向けの資料）', url: 'pdfs/shoubou/shoubou-dan-shiryo-2026-12.pdf' }] }
 ];
 
 // 活動報告（新しいものを先頭に追加してください）

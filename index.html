@@ -52,6 +52,7 @@
     <script src="data/kairan.js?v=20261215"></script>
     <script src="data/news.js?v=20261226b"></script>
     <script src="data/club.js?v=20261218b"></script>
+    <script src="data/shoubou.js?v=20261226c"></script>
     <script src="js/news.js?v=20261206b"></script>
 </head>
 <body>
@@ -133,7 +134,7 @@
                     </div>
                 </section>
 
-                <!-- メンバー募集中（中身は data/club.js の pickup から組み立て。pickup のあるクラブが無ければ欄ごと非表示） -->
+                <!-- メンバー募集中（中身は data/club.js と data/shoubou.js の pickup から組み立て。pickup が1つも無ければ欄ごと非表示） -->
                 <section id="recruit" class="mt-12 scroll-mt-28" hidden>
                     <div class="flex items-end justify-between mb-4 px-1">
                         <div>
@@ -280,18 +281,24 @@
             document.getElementById('gomi-card').hidden = false;
         }
 
-        // メンバー募集中：data/club.js で pickup のあるクラブをカードで表示（無ければ欄ごと隠したまま）
+        // メンバー募集中：data/club.js の pickup のあるクラブと、data/shoubou.js の pickup のある団員募集をカードで表示（無ければ欄ごと隠したまま）
         function renderRecruit() {
-            const clubs = (window.KITAMACHI_CLUB || []).filter(c => c.pickup);
-            if (!clubs.length) return;
+            const items = (window.KITAMACHI_CLUB || []).filter(c => c.pickup).map(c => ({
+                href: 'club.html#' + c.id, image: c.flyer, alt: c.pickup.alt || c.name + 'のチラシ', pos: c.pickup.imagePos,
+                label: c.pickup.label || c.recruit || 'メンバー募集中', name: c.name, lines: c.pickup.lines
+            })).concat((window.KITAMACHI_SHOUBOU_PINNED || []).filter(p => p.pickup).map(p => ({
+                href: 'shoubou.html', image: p.pickup.image || (p.photos || [])[0], alt: p.pickup.alt || p.title, pos: p.pickup.imagePos,
+                label: p.pickup.label || p.label || 'メンバー募集中', name: p.pickup.name || p.title, lines: p.pickup.lines
+            })));
+            if (!items.length) return;
             const esc = s => String(s).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
-            document.getElementById('recruit-list').innerHTML = clubs.map(c => `
-                <a href="club.html#${esc(c.id)}" class="recruit-card card overflow-hidden flex gap-4 p-4">
-                    ${c.flyer ? `<img src="${esc(c.flyer)}" alt="${esc(c.pickup.alt || c.name + 'のチラシ')}" loading="lazy" class="w-24 md:w-28 flex-none rounded-lg object-cover object-top aspect-[3/4]">` : ''}
+            document.getElementById('recruit-list').innerHTML = items.map(c => `
+                <a href="${esc(c.href)}" class="recruit-card card overflow-hidden flex gap-4 p-4">
+                    ${c.image ? `<img src="${esc(c.image)}" alt="${esc(c.alt)}" loading="lazy" class="w-24 md:w-28 flex-none rounded-lg object-cover ${c.pos === 'left' ? 'object-left-top' : 'object-top'} aspect-[3/4]">` : ''}
                     <span class="min-w-0">
-                        <span class="block text-xs font-bold text-[#c2412b]">${esc(c.pickup.label || c.recruit || 'メンバー募集中')}</span>
+                        <span class="block text-xs font-bold text-[#c2412b]">${esc(c.label)}</span>
                         <span class="block font-round font-bold text-lg leading-snug mt-1">${esc(c.name)}</span>
-                        <span class="block text-sm text-[var(--muted)] mt-2 leading-relaxed">${(c.pickup.lines || []).map(esc).join('<br>')}</span>
+                        <span class="block text-sm text-[var(--muted)] mt-2 leading-relaxed">${(c.lines || []).map(esc).join('<br>')}</span>
                         <span class="inline-flex items-center gap-1 text-sm font-bold text-[var(--green)] mt-2">くわしく見る<i data-lucide="arrow-right" class="w-4 h-4"></i></span>
                     </span>
                 </a>`).join('');
