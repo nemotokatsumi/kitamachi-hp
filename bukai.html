@@ -5,7 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>各部の活動紹介 | 西川口 北町町会</title>
     <meta name="theme-color" content="#2f7d4f">
-    <meta name="description" content="西川口北町町会の婦人部・体育部・防災部・防犯部・衛生部・資源部・青少年部／子ども会と、地域の消防団の活動を紹介しています。">
+    <script>
+        // 消防団は shoubou.html に移りました。以前のURL（#shoubou・#dezome-2026 など）はそちらへ
+        if (location.hash === '#shoubou') location.replace('shoubou.html');
+        else if (/^#dezome-/.test(location.hash)) location.replace('shoubou.html' + location.hash);
+    </script>
+    <meta name="description" content="西川口北町町会の婦人部・体育部・防災部・防犯部・衛生部・資源部・青少年部／子ども会の活動を紹介しています。">
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Zen+Maru+Gothic:wght@500;700&display=swap');
@@ -53,7 +58,7 @@
     </style>
     <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
     <script src="data/kairan.js?v=20261215"></script>
-    <script src="data/katsudo.js?v=20261226"></script>
+    <script src="data/katsudo.js?v=20261226b"></script>
     <script src="data/bousai.js?v=20261218"></script>
 </head>
 <body>
