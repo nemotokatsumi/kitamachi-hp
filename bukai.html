@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>各部の活動紹介 | 西川口 北町町会</title>
     <meta name="theme-color" content="#2f7d4f">
-    <meta name="description" content="西川口北町町会の婦人部・体育部・防災部・防犯部・衛生部・資源部・青少年部／子ども会の活動を紹介しています。">
+    <meta name="description" content="西川口北町町会の婦人部・体育部・防災部・防犯部・衛生部・資源部・青少年部／子ども会と、地域の消防団の活動を紹介しています。">
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Zen+Maru+Gothic:wght@500;700&display=swap');
@@ -43,13 +43,17 @@
         .viewer-btn { position: absolute; display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: 999px; background: rgba(255,255,255,.15); color: #fff; }
         .viewer-btn:hover { background: rgba(255,255,255,.3); }
         .viewer-btn svg { width: 1.5rem; height: 1.5rem; }
+        .post-link { display: inline-flex; align-items: center; gap: .35rem; min-height: 44px; font-size: .875rem; font-weight: 700; color: var(--green); text-decoration: underline; text-underline-offset: 3px; }
+        .post-link:hover { color: var(--green-dark); }
+        .pinned { border: 2px solid #e2553f; }
+        .pinned-label { display: inline-block; font-size: .7rem; font-weight: 700; color: #fff; background: #d9442e; border-radius: 999px; padding: .15rem .65rem; }
         .fold > summary { list-style: none; }
         .fold > summary::-webkit-details-marker { display: none; }
         .fold[open] .fold-ico { transform: rotate(180deg); }
     </style>
     <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
     <script src="data/kairan.js?v=20261215"></script>
-    <script src="data/katsudo.js?v=20261218"></script>
+    <script src="data/katsudo.js?v=20261226"></script>
     <script src="data/bousai.js?v=20261218"></script>
 </head>
 <body>
@@ -188,10 +192,27 @@
 
         // 活動報告のカード（写真は4枚まで並べ、残りは「+N」で表示）
         const PHOTO_LIMIT = 4;
-        function postCard(post) {
-            const card = el('article', 'card p-5 md:p-6');
-            card.append(el('p', 'text-xs font-bold text-[var(--green)]', post.date), el('h3', 'font-round font-bold text-lg mt-1', post.title));
+        function postCard(post, pinned) {
+            const card = el('article', 'card p-5 md:p-6' + (pinned ? ' pinned' : ''));
+            if (post.id) card.id = post.id;
+            card.style.scrollMarginTop = '90px';
+            if (pinned) card.appendChild(el('span', 'pinned-label', post.label || 'お知らせ'));
+            else card.appendChild(el('p', 'text-xs font-bold text-[var(--green)]', post.date));
+            card.appendChild(el('h3', 'font-round font-bold text-lg mt-1', post.title));
             if (post.text) card.appendChild(el('p', 'text-sm leading-relaxed mt-3 whitespace-pre-line', post.text));
+            // 記事の下のリンク（'#id' はページ内の記事へ、それ以外は新しいタブで開く）
+            if (post.links && post.links.length) {
+                const box = el('div', 'flex flex-wrap gap-x-5 mt-2');
+                post.links.forEach(link => {
+                    const a = el('a', 'post-link');
+                    a.href = link.url;
+                    const inner = link.url.charAt(0) === '#';
+                    if (!inner) { a.target = '_blank'; a.rel = 'noopener noreferrer'; }
+                    a.append(icon(inner ? 'arrow-down-circle' : 'external-link', 'w-4 h-4 flex-none'), document.createTextNode(link.label));
+                    box.appendChild(a);
+                });
+                card.appendChild(box);
+            }
             const list = post.photos || [];
             if (list.length) {
                 const photos = el('div', 'photos mt-4');
@@ -236,6 +257,8 @@
             section.appendChild(title);
 
             const body = el('div', 'mt-4 space-y-4');
+            // 一番上に固定する内容（data/katsudo.js の KITAMACHI_BUKAI_PINNED）
+            (window.KITAMACHI_BUKAI_PINNED || []).filter(pin => pin.bu === bu.id).forEach(pin => body.appendChild(postCard(pin, true)));
             const own = posts.filter(post => post.bu === bu.id);
             own.slice(0, SHOW_LATEST).forEach(post => body.appendChild(postCard(post)));
             if (own.length > SHOW_LATEST) {
@@ -285,6 +308,18 @@
             const panels = {};
 
             function select(id, updateUrl) {
+                // #記事のid なら、その記事の部を開いて記事までスクロール（折りたたみの中なら開く）
+                const target = posts.find(post => post.id && post.id === id);
+                if (target) {
+                    id = target.bu;
+                    setTimeout(() => {
+                        const node = document.getElementById(target.id);
+                        if (!node) return;
+                        const fold = node.closest('details');
+                        if (fold) fold.open = true;
+                        node.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }, 50);
+                }
                 if (!panels[id]) id = (posts[0] && panels[posts[0].bu]) ? posts[0].bu : bukai[0].id;
                 bukai.forEach(bu => {
                     chips[bu.id].setAttribute('aria-pressed', bu.id === id ? 'true' : 'false');
