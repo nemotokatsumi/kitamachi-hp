@@ -138,7 +138,7 @@ const inRange = events.filter(o => (o.end || o.start) >= ymd(from) && o.start <=
 inRange.sort((a, b) => (a.start + (a.time || '')).localeCompare(b.start + (b.time || '')) || a.title.localeCompare(b.title, 'ja'));
 
 const body = '[\n' + inRange.map(o => '    ' + JSON.stringify(o)).join(',\n') + '\n]';
-const text = `// 北町カレンダー（Googleカレンダー）から自動で作るファイルです。手で直さず、カレンダーの方を直してください。\n// .github/workflows/calendar-sync.yml が1日2回更新します。\nwindow.KITAMACHI_EVENTS = ${body};\n`;
+const text = `// 北町カレンダー（Googleカレンダー）から自動で作るファイルです。手で直さず、カレンダーの方を直してください。\n// カレンダーを変えたら node .github/scripts/calendar-sync.mjs で作り直します（Actions の手動ボタンでも可）。\nwindow.KITAMACHI_EVENTS = ${body};\n`;
 const old = fs.existsSync(OUT) ? fs.readFileSync(OUT, 'utf8') : '';
 if (old === text) {
     console.log('予定に変更はありません');

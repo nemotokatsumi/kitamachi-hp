@@ -1,10 +1,8 @@
 name: 北町カレンダーの予定をサイトに反映
 
+# カレンダーの変更は Claude 経由で行い、その場で data/events.js を作り直して push する決まり。
+# これは念のための手動ボタン（Actions → この workflow → Run workflow）。
 on:
-  schedule:
-    # 日本時間の 6:00 と 18:00 ごろ（GitHub の混み具合で数十分遅れることがあります）
-    - cron: '0 21 * * *'
-    - cron: '0 9 * * *'
   workflow_dispatch: {}
 
 concurrency:

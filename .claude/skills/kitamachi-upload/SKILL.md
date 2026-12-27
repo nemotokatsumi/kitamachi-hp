@@ -1,6 +1,6 @@
 ---
 name: kitamachi-upload
-description: 西川口 北町町会HPに回覧板・配布書類・ごみカレンダーなどのPDFを載せる手順。PDFやzipを渡されて「アップして」「回覧を載せて」と頼まれたとき、新着情報・北町カレンダーの登録をするときに使う。
+description: 西川口 北町町会HPに回覧板・配布書類・ごみカレンダーなどのPDFを載せる手順。PDFやzipを渡されて「アップして」「回覧を載せて」と頼まれたとき、新着情報・北町カレンダーの登録や予定の変更をするときに使う。
 ---
 
 # 北町町会HP 回覧・PDFアップロード手順
@@ -12,10 +12,11 @@ description: 西川口 北町町会HPに回覧板・配布書類・ごみカレ�
 | 種類 | ファイル |
 |---|---|
 | 回覧・配布書類 | `data/kairan.js` の `window.KITAMACHI_KAIRAN`（新しい月を**先頭**に追加） |
-| 月のごみ収集日カレンダー | 同じ月の `gomi: { ja, zh }` → `pdfs/gomi/YYYY-MM-ja.pdf` / `-zh.pdf` |
+| 月のごみ収集日カレンダー | 同じ月の `gomi: { ja, zh, en }` → `pdfs/gomi/YYYY-MM-ja.pdf` / `-zh.pdf` / `-en.pdf`（英語版は日本語版から作る。ない月は en を省けばボタンが出ない） |
 | 年間ごみカレンダー | `data/kairan.js` 末尾の `window.KITAMACHI_GOMI_NENDO` |
 | 回覧PDF本体 | `pdfs/kairan/YYYY-MM/<内容が分かる英小文字>.pdf` |
 | 新着情報 | `data/news.js` の `window.KITAMACHI_NEWS`（**先頭**に追加。トップは最新5件、全件は news.html） |
+| トップの「これからの予定」 | `data/events.js`（北町カレンダーから `.github/scripts/calendar-sync.mjs` で作る。**手で直さない**） |
 
 ## 手順
 
@@ -37,13 +38,21 @@ description: 西川口 北町町会HPに回覧板・配布書類・ごみカレ�
 4. **`data/news.js` にお知らせ追加**
    - 形：`{ date: 'YYYY.MM.DD', category: '回覧'|'ごみ'|'イベント'|'交通規制' など, content, link }`
    - link はサイト内なら相対パス（例 `kairan.html#m2026-11`）、外部は https://。
-5. **北町カレンダーに行事を登録**
-   - カレンダー：`nishikawaguchi.kitamachi@gmail.com` のメインのカレンダー（トップに埋め込み、一般公開）。2026-12-09 に旧 `kitacho.nishikawaguchi@gmail.com` から引っ越し済み。
+5. **北町カレンダーに行事を登録・変更**
+   - カレンダー：`nishikawaguchi.kitamachi@gmail.com` のメインのカレンダー（一般公開）。2026-12-09 に旧 `kitacho.nishikawaguchi@gmail.com` から引っ越し済み。
    - 日付のある行事は**過去の日付でも登録**する。省いたものがあれば必ず報告で明記する（例：日付が読み取れないポスター）。
    - ICS ファイルを作り、Chrome（Claude in Chrome）で Googleカレンダーの「設定 → インポート」から、追加先を北町カレンダーにして取り込む。ICS は file_upload で作業フォルダから渡せる。
    - UID は `kitamachi-<種類>-<MMDD>-<YYYY>@kitamachi-hp` にそろえる（重複取り込み防止。2026-12-06以前に登録した分は kitacho- のまま）。
-   - 取り込み後、公開表示（埋め込み）で反映を確認する。
-6. **確認して commit & push**
+   - 既にある予定を直すときは、**同じ UID** に `SEQUENCE:1`（2回目以降は数を増やす）を付けた ICS を取り込むと上書きされる（2027-02-07 で確認済み）。消すときは Googleカレンダーの画面で削除する。
+   - 取り込み後、公開データ（`https://calendar.google.com/calendar/ical/nishikawaguchi.kitamachi%40gmail.com/public/basic.ics`）に反映されたか確認する（数十秒〜数分かかることがある）。
+5-2. **サイト（スマホで見る「これからの予定」）の予定データを作り直す** ← カレンダーを変えたら**毎回必ず**行う
+   - トップの予定表示は Googleカレンダーの埋め込みではなく、`data/events.js` から作っている。カレンダーを変えただけではサイトは変わらない。
+   - カレンダーの変更は Claude 経由だけなので、自動更新は止めてある。**カレンダーを変えたら、その場で次を実行する**：
+     `node .github/scripts/calendar-sync.mjs`（公開データを読み、変わっていれば `data/events.js` を書き換える）
+   - 公開データへの反映が遅れていると古い内容のままになる。`git diff data/events.js` で、変えた予定が入っているか必ず確認する。
+   - プレビュー（http://127.0.0.1:8000/index.html#calendar）で、カレンダーと一覧に出ることを確認してから、他の変更と一緒に commit & push する。
+   - 予定だけ変えたときも、`data/events.js` の commit & push が必要（push しないとサイトに出ない）。
+6. **確認して commit & push**（push の前にローカルのプレビューを見てもらい、公開してよいか聞く）
    - 置いたPDFのパスが全部存在するか確認する（`data/kairan.js` の url を走査）。
    - push 後、公開URL（https://nishikawaguchi-kitamachi.jp/ 配下）が 200 を返すか確認する。
    - GitHub Pages はキャッシュが約10分残るので、ユーザーには ⌘+Shift+R（強制再読み込み）を案内する。

@@ -1,5 +1,5 @@
 // 北町カレンダー（Googleカレンダー）から自動で作るファイルです。手で直さず、カレンダーの方を直してください。
-// .github/workflows/calendar-sync.yml が1日2回更新します。
+// カレンダーを変えたら node .github/scripts/calendar-sync.mjs で作り直します（Actions の手動ボタンでも可）。
 window.KITAMACHI_EVENTS = [
     {"title":"班長会議","start":"2026-12-02","time":"19:00","endTime":"20:00","place":"横曽根公民館","note":"午後7時から","link":"kairan.html#m2026-12"},
     {"title":"資源回収","start":"2026-12-06","time":"06:00","endTime":"08:30","place":"各資源ステーション","note":"午前6時以降、8時30分までに出してください（古新聞・段ボール・紙パック・雑紙）"},
