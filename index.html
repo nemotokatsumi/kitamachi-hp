@@ -42,6 +42,7 @@
         .ev-date { flex: none; align-self: flex-start; width: 3.6rem; text-align: center; border-radius: .9rem; background: var(--green-soft); color: var(--green-dark); padding: .45rem 0 .4rem; line-height: 1.1; }
         .ev-date .md { display: block; font-weight: 800; font-size: 1.15rem; }
         .ev-date .wd { display: block; font-size: .72rem; font-weight: 700; margin-top: .15rem; }
+        .ev-date .to { display: block; font-size: .72rem; font-weight: 700; line-height: 1; margin: .2rem 0 .05rem; }
         .ev-date.sun { background: #fde8e6; color: #b42318; } .ev-date.sat { background: #e4effc; color: #1d5fb4; }
         .ev-past { opacity: .55; }
         .ev-tab { color: var(--muted); transition: background .2s, color .2s; }
@@ -316,7 +317,10 @@
                 const li = el('li', 'flex gap-3 px-2 py-3' + (isPast ? ' ev-past' : ''));
                 const d = dt(e.start), w = d.getUTCDay();
                 const badge = el('div', 'ev-date' + (w === 0 ? ' sun' : w === 6 ? ' sat' : ''));
-                badge.append(el('span', 'md font-round', md(e.start)), el('span', 'wd', e.end ? WD[w] + '〜' : WD[w]));
+                badge.append(el('span', 'md font-round', md(e.start)), el('span', 'wd', WD[w]));
+                if (e.end) { // 複数日にまたがる予定は終わりの日も入れる
+                    badge.append(el('span', 'to', '〜'), el('span', 'md font-round', md(e.end)), el('span', 'wd', WD[dt(e.end).getUTCDay()]));
+                }
                 const body = el('div', 'min-w-0 flex-1');
                 const head = el('div', 'flex flex-wrap items-center gap-x-2 gap-y-1');
                 head.appendChild(el('span', 'font-bold leading-snug', e.title));
