@@ -39,20 +39,35 @@
         .link-item:hover { background: var(--sky); }
         .link-item .ico { flex: none; display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: .75rem; background: #d9f0f8; color: #1b6f8c; }
         .link-item .ext { margin-left: auto; width: .9rem; height: .9rem; color: #9fb7c0; }
-        .calendar-container { position: relative; padding-bottom: 75%; height: 0; overflow: hidden; }
-        @media (min-width: 768px) { .calendar-container { padding-bottom: 65%; } }
-        .calendar-container iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
-        .cal-tab { color: var(--muted); transition: background .2s, color .2s; }
-        .cal-tab[aria-pressed="true"] { background: #fff; color: var(--green); box-shadow: 0 1px 3px rgba(0,0,0,.12); }
+        .ev-date { flex: none; align-self: flex-start; width: 3.6rem; text-align: center; border-radius: .9rem; background: var(--green-soft); color: var(--green-dark); padding: .45rem 0 .4rem; line-height: 1.1; }
+        .ev-date .md { display: block; font-weight: 800; font-size: 1.15rem; }
+        .ev-date .wd { display: block; font-size: .72rem; font-weight: 700; margin-top: .15rem; }
+        .ev-date.sun { background: #fde8e6; color: #b42318; } .ev-date.sat { background: #e4effc; color: #1d5fb4; }
+        .ev-past { opacity: .55; }
+        .ev-tab { color: var(--muted); transition: background .2s, color .2s; }
+        .ev-tab[aria-pressed="true"] { background: #fff; color: var(--green); box-shadow: 0 1px 3px rgba(0,0,0,.12); }
+        .mcal { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); border-top: 1px solid rgba(0,0,0,.06); border-left: 1px solid rgba(0,0,0,.06); }
+        .mcal > * { border-right: 1px solid rgba(0,0,0,.06); border-bottom: 1px solid rgba(0,0,0,.06); }
+        .mcal .wh { text-align: center; font-size: .72rem; font-weight: 700; padding: .3rem 0; color: var(--muted); }
+        .mcal .wh.sun, .mcal .day.sun .n { color: #b42318; } .mcal .wh.sat, .mcal .day.sat .n { color: #1d5fb4; }
+        .mcal .day { display: flex; flex-direction: column; justify-content: flex-start; align-items: stretch; min-height: 4.6rem; padding: .2rem .1rem .3rem; text-align: left; background: #fff; cursor: pointer; transition: background .15s; }
+        .mcal .day:hover { background: var(--green-soft); }
+        .mcal .day.out { background: #fafaf8; cursor: default; }
+        .mcal .day .n { display: grid; place-items: center; width: 1.45rem; height: 1.45rem; margin: 0 auto .1rem; border-radius: 999px; font-size: .78rem; font-weight: 700; }
+        .mcal .day.today .n { background: var(--green); color: #fff; }
+        .mcal .day.sel { box-shadow: inset 0 0 0 2px var(--green); }
+        .mcal .chip { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; word-break: break-all; font-size: .62rem; line-height: 1.2; letter-spacing: -.03em; font-weight: 700; color: #1f4d33; background: var(--green-soft); border-radius: .3rem; padding: .1rem .12rem; margin-top: .15rem; }
+        .mcal .more { font-size: .6rem; color: var(--muted); text-align: center; margin-top: .1rem; }
+        @media (min-width: 768px) { .mcal .day { min-height: 6rem; padding: .3rem; } .mcal .chip { font-size: .72rem; } }
         @media (max-width: 767px) {
             .mobile-section-link { min-height: 44px; }
-            .calendar-container { height: 420px; padding-bottom: 0; }
         }
         @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
     </style>
     <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
     <script src="data/kairan.js?v=20261228"></script>
     <script src="data/news.js?v=20261226c"></script>
+    <script src="data/events.js"></script>
     <script src="data/club.js?v=20261218b"></script>
     <script src="data/shoubou.js?v=20261226c"></script>
     <script src="js/news.js?v=20261206b"></script>
@@ -73,13 +88,13 @@
             </a>
             <nav class="hidden md:flex items-center gap-1 ml-auto text-sm font-bold" aria-label="ヘッダーメニュー">
                 <a href="#news" class="px-4 py-2 rounded-full text-[var(--muted)] hover:text-[var(--ink)] hover:bg-black/5 transition">新着情報</a>
-                <a href="#calendar" class="px-4 py-2 rounded-full text-[var(--muted)] hover:text-[var(--ink)] hover:bg-black/5 transition">今月の予定</a>
+                <a href="#calendar" class="px-4 py-2 rounded-full text-[var(--muted)] hover:text-[var(--ink)] hover:bg-black/5 transition">これからの予定</a>
                 <a href="#join" class="ml-2 px-5 py-2.5 rounded-full bg-[var(--green)] text-white hover:bg-[var(--green-dark)] transition">町会加入のご案内</a>
             </nav>
         </div>
         <nav class="md:hidden grid grid-cols-4 border-t border-black/5" aria-label="クイックメニュー">
             <a href="#news" class="mobile-section-link flex items-center justify-center text-xs font-bold text-[var(--muted)]">新着情報</a>
-            <a href="#calendar" class="mobile-section-link flex items-center justify-center text-xs font-bold text-[var(--muted)]">今月の予定</a>
+            <a href="#calendar" class="mobile-section-link flex items-center justify-center text-xs font-bold text-[var(--muted)]">これからの予定</a>
             <a href="#menu" class="mobile-section-link flex items-center justify-center text-xs font-bold text-[var(--muted)]">メニュー</a>
             <a href="#links" class="mobile-section-link flex items-center justify-center text-xs font-bold text-[var(--muted)]">リンク</a>
         </nav>
@@ -98,7 +113,7 @@
                     <p class="mt-4 text-sm md:text-base text-white/85">西川口駅の西口エリアにある町会です。<br><span class="md:whitespace-nowrap">行事やお知らせ、地域の暮らしに役立つ情報をお届けします。</span></p>
                     <div class="flex flex-wrap gap-3 mt-6">
                         <a href="#news" class="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-white text-[var(--ink)] text-sm font-bold hover:bg-white/90 transition">新着情報を見る<i data-lucide="arrow-down" class="w-4 h-4"></i></a>
-                        <a href="#calendar" class="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-white/15 border border-white/40 backdrop-blur text-white text-sm font-bold hover:bg-white/25 transition">今月の予定</a>
+                        <a href="#calendar" class="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-white/15 border border-white/40 backdrop-blur text-white text-sm font-bold hover:bg-white/25 transition">これからの予定</a>
                     </div>
                 </div>
             </div>
@@ -122,7 +137,7 @@
                 </ul>
             </nav>
 
-            <!-- 新着情報＋今月の予定（左） ／ 便利なリンク（右） -->
+            <!-- 新着情報＋これからの予定（左） ／ 便利なリンク（右） -->
             <div class="grid lg:grid-cols-3 gap-8 mt-14">
                 <div class="lg:col-span-2">
                 <section id="news" class="scroll-mt-28">
@@ -148,24 +163,24 @@
                     <div id="recruit-list" class="grid sm:grid-cols-2 gap-4"></div>
                 </section>
 
-                <!-- 今月の予定 -->
+                <!-- これからの予定（北町カレンダーから自動で作る data/events.js） -->
                 <section id="calendar" class="mt-12 scroll-mt-28">
                     <div class="flex items-end justify-between mb-4 px-1">
                         <div>
                             <p class="eyebrow">SCHEDULE</p>
-                            <h2 class="font-round font-bold text-2xl md:text-3xl mt-1">今月の予定</h2>
+                            <h2 class="font-round font-bold text-2xl md:text-3xl mt-1">これからの予定</h2>
                         </div>
-                        <a href="https://calendar.google.com/calendar/embed?src=nishikawaguchi.kitamachi%40gmail.com&ctz=Asia%2FTokyo&mode=MONTH&showTitle=0&showNav=1&showPrint=0&showTabs=0&showCalendars=0" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 min-h-[44px] text-sm font-bold text-[var(--green)] hover:text-[var(--green-dark)]">
-                            Googleカレンダー<i data-lucide="arrow-up-right" class="w-4 h-4"></i>
-                        </a>
                     </div>
-                    <div class="card p-2 overflow-hidden">
-                        <div class="flex gap-1 p-1 mb-2 rounded-full bg-black/5 w-fit" role="group" aria-label="カレンダーの表示切り替え">
-                            <button type="button" data-cal-mode="AGENDA" class="cal-tab inline-flex items-center gap-1.5 min-h-[40px] px-4 rounded-full text-sm font-bold"><i data-lucide="list" class="w-4 h-4"></i>予定リスト</button>
-                            <button type="button" data-cal-mode="MONTH" class="cal-tab inline-flex items-center gap-1.5 min-h-[40px] px-4 rounded-full text-sm font-bold"><i data-lucide="calendar-days" class="w-4 h-4"></i>月表示</button>
+                    <div class="card p-2 md:p-3">
+                        <div class="flex gap-1 p-1 m-1 mb-2 rounded-full bg-black/5 w-fit" role="group" aria-label="予定の表示切り替え">
+                            <button type="button" data-ev-view="month" class="ev-tab inline-flex items-center gap-1.5 min-h-[40px] px-4 rounded-full text-sm font-bold"><i data-lucide="calendar-days" class="w-4 h-4"></i>カレンダー</button>
+                            <button type="button" data-ev-view="list" class="ev-tab inline-flex items-center gap-1.5 min-h-[40px] px-4 rounded-full text-sm font-bold"><i data-lucide="list" class="w-4 h-4"></i>一覧</button>
                         </div>
-                        <div class="calendar-container rounded-xl overflow-hidden">
-                            <iframe id="cal-frame" style="border:0" title="北町町会 今月の予定" loading="lazy" frameborder="0"></iframe>
+                        <div id="event-month" hidden></div>
+                        <div id="event-list"></div>
+                        <div class="flex flex-wrap items-center justify-between gap-2 px-3 pt-2 pb-1 border-t border-black/5">
+                            <button type="button" id="event-past-btn" class="inline-flex items-center gap-1 min-h-[44px] text-sm font-bold text-[var(--muted)] hover:text-[var(--ink)]" hidden><i data-lucide="history" class="w-4 h-4"></i><span>今月の終わった予定も見る</span></button>
+                            <a href="https://calendar.google.com/calendar/embed?src=nishikawaguchi.kitamachi%40gmail.com&ctz=Asia%2FTokyo&hl=ja&mode=MONTH&showTitle=0&showNav=1&showPrint=0&showTabs=0&showCalendars=0" target="_blank" rel="noopener noreferrer" class="ml-auto inline-flex items-center gap-1 min-h-[44px] text-sm font-bold text-[var(--green)] hover:text-[var(--green-dark)]"><i data-lucide="calendar-days" class="w-4 h-4"></i>Googleカレンダーで見る<i data-lucide="arrow-up-right" class="w-4 h-4"></i></a>
                         </div>
                     </div>
                     <p class="text-xs text-[var(--muted)] mt-3 px-1">※予定は変更になる場合があります。詳細は回覧・配布書類をご確認ください。</p>
@@ -266,17 +281,156 @@
             monthly.src = 'images/top/' + String(month).padStart(2, '0') + '.jpg';
         }
 
-        // 今月の予定：スマホは予定リスト（月表示だと狭くて時間しか見えないため）、PCは月表示から
+        // これからの予定：data/events.js（北町カレンダーから自動作成）を一覧で表示
         (function () {
-            var frame = document.getElementById('cal-frame');
-            var base = 'https://calendar.google.com/calendar/embed?src=nishikawaguchi.kitamachi%40gmail.com&ctz=Asia%2FTokyo&hl=ja&showTitle=0&showNav=1&showPrint=0&showTabs=0&showCalendars=0&mode=';
-            var tabs = document.querySelectorAll('.cal-tab');
-            function show(mode) {
-                frame.src = base + mode;
-                tabs.forEach(function (t) { t.setAttribute('aria-pressed', String(t.dataset.calMode === mode)); });
+            const box = document.getElementById('event-list');
+            const all = window.KITAMACHI_EVENTS || [];
+            const SHOW = 6;
+            const WD = ['日', '月', '火', '水', '木', '金', '土'];
+            const today = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10); // 日本時間の今日
+            const dt = s => new Date(s + 'T00:00:00Z');
+            const md = s => { const d = dt(s); return (d.getUTCMonth() + 1) + '/' + d.getUTCDate(); };
+            const jp = s => { const d = dt(s); return (d.getUTCMonth() + 1) + '月' + d.getUTCDate() + '日（' + WD[d.getUTCDay()] + '）'; };
+            const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+            const ico = (name, cls) => { const i = document.createElement('i'); i.setAttribute('data-lucide', name); i.className = cls; return i; };
+            const upcoming = all.filter(e => (e.end || e.start) >= today);
+            const past = all.filter(e => (e.end || e.start) < today && e.start.slice(0, 7) === today.slice(0, 7));
+
+            function row(e, isPast) {
+                const li = el('li', 'flex gap-3 px-2 py-3' + (isPast ? ' ev-past' : ''));
+                const d = dt(e.start), w = d.getUTCDay();
+                const badge = el('div', 'ev-date' + (w === 0 ? ' sun' : w === 6 ? ' sat' : ''));
+                badge.append(el('span', 'md font-round', md(e.start)), el('span', 'wd', e.end ? WD[w] + '〜' : WD[w]));
+                const body = el('div', 'min-w-0 flex-1');
+                const head = el('div', 'flex flex-wrap items-center gap-x-2 gap-y-1');
+                head.appendChild(el('span', 'font-bold leading-snug', e.title));
+                if (!isPast && e.start <= today) head.appendChild(el('span', 'text-[11px] font-bold text-white bg-[var(--green)] rounded-full px-2 py-0.5', e.end ? '期間中' : '今日'));
+                body.appendChild(head);
+                const when = [];
+                if (e.end) when.push(jp(e.start) + '〜' + jp(e.end) + (e.daily ? ' 毎日' : ''));
+                if (e.time) when.push(e.time + (e.endTime ? '〜' + e.endTime : '〜'));
+                if (when.length) {
+                    const t = el('p', 'flex items-center gap-1 text-sm text-[var(--ink)] mt-1');
+                    t.append(ico('clock', 'w-4 h-4 flex-none text-[var(--muted)]'), el('span', '', when.join('　')));
+                    body.appendChild(t);
+                }
+                if (e.place) {
+                    const p = el('p', 'flex items-start gap-1 text-sm text-[var(--ink)] mt-0.5');
+                    p.append(ico('map-pin', 'w-4 h-4 flex-none mt-0.5 text-[var(--muted)]'), el('span', '', e.place));
+                    body.appendChild(p);
+                }
+                if (e.note) body.appendChild(el('p', 'text-xs text-[var(--muted)] mt-1 leading-relaxed whitespace-pre-line', e.note));
+                if (e.link) {
+                    const a = el('a', 'inline-flex items-center gap-1 min-h-[36px] text-xs font-bold text-[var(--green)] hover:text-[var(--green-dark)]', '詳しく見る');
+                    a.href = e.link;
+                    if (/^https?:/.test(e.link)) { a.target = '_blank'; a.rel = 'noopener noreferrer'; }
+                    a.appendChild(ico(/^https?:/.test(e.link) ? 'arrow-up-right' : 'chevron-right', 'w-3.5 h-3.5'));
+                    body.appendChild(a);
+                }
+                li.append(badge, body);
+                return li;
             }
-            tabs.forEach(function (t) { t.addEventListener('click', function () { show(t.dataset.calMode); }); });
-            show(window.matchMedia('(min-width: 768px)').matches ? 'MONTH' : 'AGENDA');
+            function list(items, isPast) {
+                const frag = document.createDocumentFragment();
+                let month = '';
+                items.forEach(e => {
+                    const m = e.start.slice(0, 7);
+                    if (m !== month) {
+                        month = m;
+                        frag.appendChild(el('p', 'px-2 pt-3 pb-1 text-xs font-bold text-[var(--muted)]', Number(m.slice(0, 4)) + '年' + Number(m.slice(5)) + '月'));
+                    }
+                    const ul = frag.lastChild && frag.lastChild.tagName === 'UL' ? frag.lastChild : frag.appendChild(el('ul', 'divide-y divide-black/5'));
+                    ul.appendChild(row(e, isPast));
+                });
+                return frag;
+            }
+            const main = el('div');
+            if (!upcoming.length) main.appendChild(el('p', 'px-3 py-6 text-sm text-[var(--muted)]', 'これからの予定は、まだ登録されていません。'));
+            main.appendChild(list(upcoming.slice(0, SHOW)));
+            box.appendChild(main);
+            if (upcoming.length > SHOW) {
+                const rest = el('div'); rest.hidden = true; rest.appendChild(list(upcoming.slice(SHOW)));
+                const more = el('button', 'w-full min-h-[44px] text-sm font-bold text-[var(--green)] hover:text-[var(--green-dark)]', 'もっと見る（あと' + (upcoming.length - SHOW) + '件）');
+                more.type = 'button';
+                more.addEventListener('click', () => { rest.hidden = false; more.remove(); });
+                box.append(rest, more);
+            }
+            if (past.length) {
+                const pastBox = el('div', 'border-t border-black/5 mt-1'); pastBox.hidden = true;
+                pastBox.appendChild(list(past, true));
+                box.appendChild(pastBox);
+                const btn = document.getElementById('event-past-btn');
+                btn.hidden = false;
+                btn.addEventListener('click', () => {
+                    pastBox.hidden = !pastBox.hidden;
+                    btn.querySelector('span').textContent = pastBox.hidden ? '今月の終わった予定も見る' : '終わった予定を閉じる';
+                });
+            }
+
+            // カレンダー（月表示）：マスには予定の名前だけを出し、日付を押すとその日の詳細を下に出す
+            const monthBox = document.getElementById('event-month');
+            const pastBtn = document.getElementById('event-past-btn');
+            const on = (e, day) => e.start <= day && day <= (e.end || e.start);
+            let ym = today.slice(0, 7), sel = today;
+            const minYm = (() => { const d = dt(today); d.setUTCMonth(d.getUTCMonth() - 1); return d.toISOString().slice(0, 7); })();
+            const maxYm = (() => { const d = dt(today); d.setUTCMonth(d.getUTCMonth() + 12); return d.toISOString().slice(0, 7); })();
+            const shift = (m, n) => { const d = dt(m + '-01'); d.setUTCMonth(d.getUTCMonth() + n); return d.toISOString().slice(0, 7); };
+            function drawMonth() {
+                monthBox.textContent = '';
+                const nav = el('div', 'flex items-center justify-between px-2 pb-2');
+                const btn = (n, name, label) => {
+                    const b = el('button', 'grid place-items-center w-11 h-11 rounded-full hover:bg-black/5 disabled:opacity-30');
+                    b.type = 'button'; b.setAttribute('aria-label', label); b.appendChild(ico(name, 'w-5 h-5'));
+                    const to = shift(ym, n); b.disabled = to < minYm || to > maxYm;
+                    b.addEventListener('click', () => { ym = to; sel = to === today.slice(0, 7) ? today : to + '-01'; drawMonth(); });
+                    return b;
+                };
+                nav.append(btn(-1, 'chevron-left', '前の月'), el('p', 'font-round font-bold text-lg', Number(ym.slice(0, 4)) + '年' + Number(ym.slice(5)) + '月'), btn(1, 'chevron-right', '次の月'));
+                const grid = el('div', 'mcal rounded-xl overflow-hidden');
+                WD.forEach((w, i) => grid.appendChild(el('div', 'wh' + (i === 0 ? ' sun' : i === 6 ? ' sat' : ''), w)));
+                const first = dt(ym + '-01');
+                const lead = first.getUTCDay();
+                const days = new Date(Date.UTC(first.getUTCFullYear(), first.getUTCMonth() + 1, 0)).getUTCDate();
+                const cells = Math.ceil((lead + days) / 7) * 7;
+                for (let i = 0; i < cells; i++) {
+                    const dnum = i - lead + 1;
+                    if (dnum < 1 || dnum > days) { grid.appendChild(el('div', 'day out')); continue; }
+                    const day = ym + '-' + String(dnum).padStart(2, '0');
+                    const w = i % 7;
+                    const c = el('button', 'day' + (w === 0 ? ' sun' : w === 6 ? ' sat' : '') + (day === today ? ' today' : '') + (day === sel ? ' sel' : ''));
+                    c.type = 'button';
+                    const evs = all.filter(e => on(e, day));
+                    c.setAttribute('aria-label', jp(day) + (evs.length ? '　' + evs.map(e => e.title).join('、') : '　予定なし'));
+                    c.appendChild(el('span', 'n', String(dnum)));
+                    evs.slice(0, 3).forEach(e => c.appendChild(el('span', 'chip', e.title)));
+                    if (evs.length > 3) c.appendChild(el('span', 'more block', 'ほか' + (evs.length - 3) + '件'));
+                    c.addEventListener('click', () => { sel = day; drawMonth(); });
+                    grid.appendChild(c);
+                }
+                const detail = el('div', 'mt-2');
+                const evs = all.filter(e => on(e, sel));
+                detail.appendChild(el('p', 'px-2 pt-2 text-xs font-bold text-[var(--muted)]', jp(sel) + 'の予定'));
+                if (evs.length) {
+                    const ul = el('ul', 'divide-y divide-black/5');
+                    evs.forEach(e => ul.appendChild(row(e, (e.end || e.start) < today)));
+                    detail.appendChild(ul);
+                } else {
+                    detail.appendChild(el('p', 'px-2 py-3 text-sm text-[var(--muted)]', '予定はありません。'));
+                }
+                monthBox.append(nav, grid, detail);
+                if (window.lucide) lucide.createIcons();
+            }
+            const tabs = document.querySelectorAll('.ev-tab');
+            const pastWasHidden = pastBtn.hidden;
+            function view(v) {
+                tabs.forEach(t => t.setAttribute('aria-pressed', String(t.dataset.evView === v)));
+                monthBox.hidden = v !== 'month';
+                box.hidden = v !== 'list';
+                pastBtn.hidden = v !== 'list' || pastWasHidden;
+                if (v === 'month') drawMonth();
+            }
+            tabs.forEach(t => t.addEventListener('click', () => view(t.dataset.evView)));
+            view('month');
         })();
 
         // 回覧・ごみ収集日カレンダー：data/kairan.js の先頭（最新月）を表示

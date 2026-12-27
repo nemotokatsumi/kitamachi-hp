@@ -1,0 +1,37 @@
+name: 北町カレンダーの予定をサイトに反映
+
+on:
+  schedule:
+    # 日本時間の 6:00 と 18:00 ごろ（GitHub の混み具合で数十分遅れることがあります）
+    - cron: '0 21 * * *'
+    - cron: '0 9 * * *'
+  workflow_dispatch: {}
+
+concurrency:
+  group: calendar-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - name: カレンダーを読んで data/events.js を作る
+        run: node .github/scripts/calendar-sync.mjs
+      - name: 変わっていたら保存して公開
+        run: |
+          if git diff --quiet -- data/events.js; then
+            echo "予定に変更はありません"
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data/events.js
+          git commit -m 'Update events from the Kitamachi calendar'
+          git pull --rebase --quiet
+          git push
