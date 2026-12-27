@@ -39,7 +39,7 @@
                     <span class="block text-[11px] md:text-xs text-[var(--muted)]">みんなでつくる 安心・安全な北町</span>
                 </span>
             </a>
-            <a href="index.html" class="ml-auto inline-flex items-center gap-1 min-h-[44px] px-3 text-sm font-bold text-[var(--green)] hover:text-[var(--green-dark)]"><i data-lucide="arrow-left" class="w-4 h-4"></i>トップへ</a>
+            <a href="index.html" id="back-btn" class="ml-auto shrink-0 inline-flex items-center gap-1.5 min-h-[44px] pl-3 pr-4 rounded-full bg-[var(--green)] text-white text-sm font-bold shadow-sm hover:bg-[var(--green-dark)] transition"><i data-lucide="arrow-left" class="w-5 h-5"></i>戻る</a>
         </div>
     </header>
 
@@ -136,6 +136,20 @@
         }
 
         window.addEventListener('DOMContentLoaded', render);
+    </script>
+    <script>
+        // 戻るボタン：サイト内から来たときは前のページへ、それ以外（LINEなど）はトップへ
+        (function () {
+            var b = document.getElementById('back-btn');
+            if (!b) return;
+            b.addEventListener('click', function (e) {
+                var r = document.referrer;
+                if (r && r.indexOf(location.origin + '/') === 0 && r.split('#')[0] !== location.href.split('#')[0] && history.length > 1) {
+                    e.preventDefault();
+                    history.back();
+                }
+            });
+        })();
     </script>
 </body>
 </html>

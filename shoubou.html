@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>地元消防団の活動 | 西川口 北町町会</title>
     <meta name="theme-color" content="#2f7d4f">
-    <meta name="description" content="西川口北町町会の地域を守る、川口市消防団 第2支団の活動報告と団員募集のお知らせです。">
+    <meta name="description" content="横曽根の地域を守る、川口市消防団 第2支団の活動報告と団員募集のお知らせです（西川口 北町町会）。">
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Zen+Maru+Gothic:wght@500;700&display=swap');
@@ -64,14 +64,14 @@
                     <span class="block text-[11px] md:text-xs text-[var(--muted)]">みんなでつくる 安心・安全な北町</span>
                 </span>
             </a>
-            <a href="index.html" class="ml-auto inline-flex items-center gap-1 min-h-[44px] px-3 text-sm font-bold text-[var(--green)] hover:text-[var(--green-dark)]"><i data-lucide="arrow-left" class="w-4 h-4"></i>トップへ</a>
+            <a href="index.html" id="back-btn" class="ml-auto shrink-0 inline-flex items-center gap-1.5 min-h-[44px] pl-3 pr-4 rounded-full bg-[var(--green)] text-white text-sm font-bold shadow-sm hover:bg-[var(--green-dark)] transition"><i data-lucide="arrow-left" class="w-5 h-5"></i>戻る</a>
         </div>
     </header>
 
         <main class="max-w-4xl mx-auto px-4 py-10">
         <p class="eyebrow px-1">FIRE BRIGADE</p>
         <h1 class="font-round font-bold text-2xl md:text-3xl mt-1 px-1 flex items-center gap-3"><span class="bu-ico"><i data-lucide="flame"></i></span>地元消防団の活動</h1>
-        <p class="text-sm text-[var(--muted)] mt-3 px-1 leading-relaxed">北町の地域を守る、川口市消防団 第2支団の活動をご紹介します。</p>
+        <p class="text-sm text-[var(--muted)] mt-3 px-1 leading-relaxed">横曽根の地域を守る、川口市消防団 第2支団の活動をご紹介します。</p>
         <div id="shoubou-list" class="mt-8"></div>
     </main>
 
@@ -258,6 +258,20 @@
         }
 
         window.addEventListener('DOMContentLoaded', render);
+    </script>
+    <script>
+        // 戻るボタン：サイト内から来たときは前のページへ、それ以外（LINEなど）はトップへ
+        (function () {
+            var b = document.getElementById('back-btn');
+            if (!b) return;
+            b.addEventListener('click', function (e) {
+                var r = document.referrer;
+                if (r && r.indexOf(location.origin + '/') === 0 && r.split('#')[0] !== location.href.split('#')[0] && history.length > 1) {
+                    e.preventDefault();
+                    history.back();
+                }
+            });
+        })();
     </script>
 </body>
 </html>

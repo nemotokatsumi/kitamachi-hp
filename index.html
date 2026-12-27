@@ -42,6 +42,8 @@
         .calendar-container { position: relative; padding-bottom: 75%; height: 0; overflow: hidden; }
         @media (min-width: 768px) { .calendar-container { padding-bottom: 65%; } }
         .calendar-container iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
+        .cal-tab { color: var(--muted); transition: background .2s, color .2s; }
+        .cal-tab[aria-pressed="true"] { background: #fff; color: var(--green); box-shadow: 0 1px 3px rgba(0,0,0,.12); }
         @media (max-width: 767px) {
             .mobile-section-link { min-height: 44px; }
             .calendar-container { height: 420px; padding-bottom: 0; }
@@ -158,8 +160,12 @@
                         </a>
                     </div>
                     <div class="card p-2 overflow-hidden">
+                        <div class="flex gap-1 p-1 mb-2 rounded-full bg-black/5 w-fit" role="group" aria-label="カレンダーの表示切り替え">
+                            <button type="button" data-cal-mode="AGENDA" class="cal-tab inline-flex items-center gap-1.5 min-h-[40px] px-4 rounded-full text-sm font-bold"><i data-lucide="list" class="w-4 h-4"></i>予定リスト</button>
+                            <button type="button" data-cal-mode="MONTH" class="cal-tab inline-flex items-center gap-1.5 min-h-[40px] px-4 rounded-full text-sm font-bold"><i data-lucide="calendar-days" class="w-4 h-4"></i>月表示</button>
+                        </div>
                         <div class="calendar-container rounded-xl overflow-hidden">
-                            <iframe src="https://calendar.google.com/calendar/embed?src=nishikawaguchi.kitamachi%40gmail.com&ctz=Asia%2FTokyo&mode=MONTH&showTitle=0&showNav=1&showPrint=0&showTabs=0&showCalendars=0" style="border:0" title="北町町会 今月の予定" loading="lazy" frameborder="0" scrolling="no"></iframe>
+                            <iframe id="cal-frame" style="border:0" title="北町町会 今月の予定" loading="lazy" frameborder="0"></iframe>
                         </div>
                     </div>
                     <p class="text-xs text-[var(--muted)] mt-3 px-1">※予定は変更になる場合があります。詳細は回覧・配布書類をご確認ください。</p>
@@ -257,6 +263,19 @@
             };
             monthly.src = 'images/top/' + String(month).padStart(2, '0') + '.jpg';
         }
+
+        // 今月の予定：スマホは予定リスト（月表示だと狭くて時間しか見えないため）、PCは月表示から
+        (function () {
+            var frame = document.getElementById('cal-frame');
+            var base = 'https://calendar.google.com/calendar/embed?src=nishikawaguchi.kitamachi%40gmail.com&ctz=Asia%2FTokyo&hl=ja&showTitle=0&showNav=1&showPrint=0&showTabs=0&showCalendars=0&mode=';
+            var tabs = document.querySelectorAll('.cal-tab');
+            function show(mode) {
+                frame.src = base + mode;
+                tabs.forEach(function (t) { t.setAttribute('aria-pressed', String(t.dataset.calMode === mode)); });
+            }
+            tabs.forEach(function (t) { t.addEventListener('click', function () { show(t.dataset.calMode); }); });
+            show(window.matchMedia('(min-width: 768px)').matches ? 'MONTH' : 'AGENDA');
+        })();
 
         // 回覧・ごみ収集日カレンダー：data/kairan.js の先頭（最新月）を表示
         function setupKairan() {
