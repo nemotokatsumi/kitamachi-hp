@@ -51,11 +51,18 @@
         .mcal .wh { text-align: center; font-size: .72rem; font-weight: 700; padding: .3rem 0; color: var(--muted); }
         .mcal .wh.sun, .mcal .day.sun .n { color: #b42318; } .mcal .wh.sat, .mcal .day.sat .n { color: #1d5fb4; }
         .mcal .day { display: flex; flex-direction: column; justify-content: flex-start; align-items: stretch; min-height: 4.6rem; padding: .2rem .1rem .3rem; text-align: left; background: #fff; cursor: pointer; transition: background .15s; }
-        .mcal .day:hover { background: var(--green-soft); }
+        .mcal button.day:hover { background: var(--green-soft); }
+        .mcal div.day { cursor: default; }
         .mcal .day.out { background: #fafaf8; cursor: default; }
         .mcal .day .n { display: grid; place-items: center; width: 1.45rem; height: 1.45rem; margin: 0 auto .1rem; border-radius: 999px; font-size: .78rem; font-weight: 700; }
         .mcal .day.today .n { background: var(--green); color: #fff; }
         .mcal .day.sel { box-shadow: inset 0 0 0 2px var(--green); }
+        .mcal .day { display: flex; flex-direction: column; justify-content: flex-start; align-items: stretch; }
+        #day-dialog { padding: 0; border: 0; border-radius: 1.25rem; width: min(32rem, calc(100% - 1.5rem)); max-height: min(80vh, 40rem); box-shadow: 0 20px 50px rgba(0,0,0,.25); }
+        #day-dialog::backdrop { background: rgba(20,30,25,.45); }
+        @media (max-width: 767px) {
+            #day-dialog { margin: auto auto 0; width: 100%; max-width: 100%; border-radius: 1.25rem 1.25rem 0 0; max-height: 85vh; }
+        }
         .mcal .chip { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; word-break: break-all; font-size: .62rem; line-height: 1.2; letter-spacing: -.03em; font-weight: 700; color: #1f4d33; background: var(--green-soft); border-radius: .3rem; padding: .1rem .12rem; margin-top: .15rem; }
         .mcal .more { font-size: .6rem; color: var(--muted); text-align: center; margin-top: .1rem; }
         @media (min-width: 768px) { .mcal .day { min-height: 6rem; padding: .3rem; } .mcal .chip { font-size: .72rem; } }
@@ -177,6 +184,15 @@
                             <button type="button" data-ev-view="list" class="ev-tab inline-flex items-center gap-1.5 min-h-[40px] px-4 rounded-full text-sm font-bold"><i data-lucide="list" class="w-4 h-4"></i>一覧</button>
                         </div>
                         <div id="event-month" hidden></div>
+                        <dialog id="day-dialog" aria-labelledby="day-dialog-title">
+                            <div class="flex flex-col max-h-[inherit]">
+                                <div class="flex items-center justify-between gap-2 pl-5 pr-2 py-2 border-b border-black/5">
+                                    <p id="day-dialog-title" class="font-round font-bold text-lg"></p>
+                                    <button type="button" id="day-dialog-close" class="grid place-items-center w-11 h-11 rounded-full hover:bg-black/5 outline-none focus-visible:ring-2 focus-visible:ring-[var(--green)]" aria-label="閉じる"><i data-lucide="x" class="w-5 h-5"></i></button>
+                                </div>
+                                <div id="day-dialog-body" class="overflow-y-auto px-3 pb-4"></div>
+                            </div>
+                        </dialog>
                         <div id="event-list"></div>
                         <div class="flex flex-wrap items-center justify-between gap-2 px-3 pt-2 pb-1 border-t border-black/5">
                             <button type="button" id="event-past-btn" class="inline-flex items-center gap-1 min-h-[44px] text-sm font-bold text-[var(--muted)] hover:text-[var(--ink)]" hidden><i data-lucide="history" class="w-4 h-4"></i><span>今月の終わった予定も見る</span></button>
@@ -371,10 +387,26 @@
             const monthBox = document.getElementById('event-month');
             const pastBtn = document.getElementById('event-past-btn');
             const on = (e, day) => e.start <= day && day <= (e.end || e.start);
-            let ym = today.slice(0, 7), sel = today;
+            let ym = today.slice(0, 7);
             const minYm = (() => { const d = dt(today); d.setUTCMonth(d.getUTCMonth() - 1); return d.toISOString().slice(0, 7); })();
             const maxYm = (() => { const d = dt(today); d.setUTCMonth(d.getUTCMonth() + 12); return d.toISOString().slice(0, 7); })();
             const shift = (m, n) => { const d = dt(m + '-01'); d.setUTCMonth(d.getUTCMonth() + n); return d.toISOString().slice(0, 7); };
+            // 予定のある日を押したら、その日の詳細を画面に重ねて出す（下に出すと画面外で気づけないため）
+            const dlg = document.getElementById('day-dialog');
+            const dlgTitle = document.getElementById('day-dialog-title');
+            const dlgBody = document.getElementById('day-dialog-body');
+            function openDay(day, evs) {
+                dlgTitle.textContent = jp(day) + 'の予定';
+                dlgBody.textContent = '';
+                const ul = el('ul', 'divide-y divide-black/5');
+                evs.forEach(e => ul.appendChild(row(e, (e.end || e.start) < today)));
+                dlgBody.appendChild(ul);
+                if (window.lucide) lucide.createIcons();
+                dlg.showModal();
+                dlgBody.scrollTop = 0;
+            }
+            document.getElementById('day-dialog-close').addEventListener('click', () => dlg.close());
+            dlg.addEventListener('click', ev => { if (ev.target === dlg) dlg.close(); }); // 外側（暗い所）を押しても閉じる
             function drawMonth() {
                 monthBox.textContent = '';
                 const nav = el('div', 'flex items-center justify-between px-2 pb-2');
@@ -382,7 +414,7 @@
                     const b = el('button', 'grid place-items-center w-11 h-11 rounded-full hover:bg-black/5 disabled:opacity-30');
                     b.type = 'button'; b.setAttribute('aria-label', label); b.appendChild(ico(name, 'w-5 h-5'));
                     const to = shift(ym, n); b.disabled = to < minYm || to > maxYm;
-                    b.addEventListener('click', () => { ym = to; sel = to === today.slice(0, 7) ? today : to + '-01'; drawMonth(); });
+                    b.addEventListener('click', () => { ym = to; drawMonth(); });
                     return b;
                 };
                 nav.append(btn(-1, 'chevron-left', '前の月'), el('p', 'font-round font-bold text-lg', Number(ym.slice(0, 4)) + '年' + Number(ym.slice(5)) + '月'), btn(1, 'chevron-right', '次の月'));
@@ -397,27 +429,17 @@
                     if (dnum < 1 || dnum > days) { grid.appendChild(el('div', 'day out')); continue; }
                     const day = ym + '-' + String(dnum).padStart(2, '0');
                     const w = i % 7;
-                    const c = el('button', 'day' + (w === 0 ? ' sun' : w === 6 ? ' sat' : '') + (day === today ? ' today' : '') + (day === sel ? ' sel' : ''));
-                    c.type = 'button';
                     const evs = all.filter(e => on(e, day));
-                    c.setAttribute('aria-label', jp(day) + (evs.length ? '　' + evs.map(e => e.title).join('、') : '　予定なし'));
+                    const c = el(evs.length ? 'button' : 'div', 'day' + (w === 0 ? ' sun' : w === 6 ? ' sat' : '') + (day === today ? ' today' : ''));
+                    if (evs.length) { c.type = 'button'; c.setAttribute('aria-haspopup', 'dialog'); }
+                    c.setAttribute('aria-label', jp(day) + (evs.length ? '　' + evs.map(e => e.title).join('、') + '（押すと詳しく表示）' : '　予定なし'));
                     c.appendChild(el('span', 'n', String(dnum)));
                     evs.slice(0, 3).forEach(e => c.appendChild(el('span', 'chip', e.title)));
                     if (evs.length > 3) c.appendChild(el('span', 'more block', 'ほか' + (evs.length - 3) + '件'));
-                    c.addEventListener('click', () => { sel = day; drawMonth(); });
+                    if (evs.length) c.addEventListener('click', () => openDay(day, evs));
                     grid.appendChild(c);
                 }
-                const detail = el('div', 'mt-2');
-                const evs = all.filter(e => on(e, sel));
-                detail.appendChild(el('p', 'px-2 pt-2 text-xs font-bold text-[var(--muted)]', jp(sel) + 'の予定'));
-                if (evs.length) {
-                    const ul = el('ul', 'divide-y divide-black/5');
-                    evs.forEach(e => ul.appendChild(row(e, (e.end || e.start) < today)));
-                    detail.appendChild(ul);
-                } else {
-                    detail.appendChild(el('p', 'px-2 py-3 text-sm text-[var(--muted)]', '予定はありません。'));
-                }
-                monthBox.append(nav, grid, detail);
+                monthBox.append(nav, grid);
                 if (window.lucide) lucide.createIcons();
             }
             const tabs = document.querySelectorAll('.ev-tab');
