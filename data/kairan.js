@@ -4,7 +4,7 @@ window.KITAMACHI_KAIRAN = [
     {
         month: '2026-12',
         label: '2026年12月',
-        gomi: { ja: 'pdfs/gomi/2026-12-ja.pdf', zh: 'pdfs/gomi/2026-12-zh.pdf' },
+        gomi: { ja: 'pdfs/gomi/2026-12-ja.pdf', zh: 'pdfs/gomi/2026-12-zh.pdf', en: 'pdfs/gomi/2026-12-en.pdf' },
         groups: [
             {
                 name: '北町町会から',
@@ -316,5 +316,6 @@ window.KITAMACHI_KAIRAN = [
 window.KITAMACHI_GOMI_NENDO = {
     label: '令和8年度 年間版（2026年4月〜2027年3月）',
     ja: 'pdfs/gomi/2026-nendo-ja.pdf',
-    zh: 'pdfs/gomi/2026-nendo-zh.pdf'
+    zh: 'pdfs/gomi/2026-nendo-zh.pdf',
+    en: 'pdfs/gomi/2026-nendo-en.pdf'
 };

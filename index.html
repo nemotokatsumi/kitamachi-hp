@@ -51,7 +51,7 @@
         @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
     </style>
     <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
-    <script src="data/kairan.js?v=20261215"></script>
+    <script src="data/kairan.js?v=20261228"></script>
     <script src="data/news.js?v=20261226c"></script>
     <script src="data/club.js?v=20261218b"></script>
     <script src="data/shoubou.js?v=20261226c"></script>
@@ -189,15 +189,17 @@
                             <span class="grid place-items-center w-10 h-10 rounded-xl bg-[#fff4c2] text-[#8a6a00]"><i data-lucide="trash-2" class="w-5 h-5"></i></span>
                             <span class="font-bold leading-snug">ごみ収集日カレンダー<span id="gomi-month" class="block text-xs font-medium text-[var(--muted)]"></span></span>
                         </div>
-                        <div class="grid grid-cols-2 gap-2 mt-3">
+                        <div class="grid grid-cols-3 gap-2 mt-3">
                             <a id="gomi-ja" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center min-h-[44px] rounded-full bg-[var(--green)] text-white text-sm font-bold hover:bg-[var(--green-dark)] transition">日本語</a>
                             <a id="gomi-zh" lang="zh" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center min-h-[44px] rounded-full bg-[var(--green)] text-white text-sm font-bold hover:bg-[var(--green-dark)] transition">中文</a>
+                            <a id="gomi-en" lang="en" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center min-h-[44px] rounded-full bg-[var(--green)] text-white text-sm font-bold hover:bg-[var(--green-dark)] transition">English</a>
                         </div>
                         <div id="gomi-nendo" class="mt-3 pt-3 border-t border-black/5" hidden>
                             <p id="gomi-nendo-label" class="text-xs font-bold text-[var(--muted)]"></p>
-                            <div class="grid grid-cols-2 gap-2 mt-2">
+                            <div class="grid grid-cols-3 gap-2 mt-2">
                                 <a id="gomi-nendo-ja" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center min-h-[44px] rounded-full border-2 border-[var(--green)] text-[var(--green-dark)] text-sm font-bold hover:bg-[var(--green-soft)] transition">日本語</a>
                                 <a id="gomi-nendo-zh" lang="zh" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center min-h-[44px] rounded-full border-2 border-[var(--green)] text-[var(--green-dark)] text-sm font-bold hover:bg-[var(--green-soft)] transition">中文</a>
+                                <a id="gomi-nendo-en" lang="en" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center min-h-[44px] rounded-full border-2 border-[var(--green)] text-[var(--green-dark)] text-sm font-bold hover:bg-[var(--green-soft)] transition">English</a>
                             </div>
                         </div>
                     </div>
@@ -284,14 +286,14 @@
             document.getElementById('kairan-month').textContent = Number(latest.month.slice(5)) + '月';
             if (!latest.gomi) return;
             document.getElementById('gomi-month').textContent = latest.label + '版';
-            ['ja', 'zh'].forEach(key => {
+            ['ja', 'zh', 'en'].forEach(key => {
                 const link = document.getElementById('gomi-' + key);
                 if (latest.gomi[key]) link.href = latest.gomi[key]; else link.hidden = true;
             });
             const nendo = window.KITAMACHI_GOMI_NENDO;
             if (nendo) {
                 document.getElementById('gomi-nendo-label').textContent = nendo.label;
-                ['ja', 'zh'].forEach(key => {
+                ['ja', 'zh', 'en'].forEach(key => {
                     const link = document.getElementById('gomi-nendo-' + key);
                     if (nendo[key]) link.href = nendo[key]; else link.hidden = true;
                 });
