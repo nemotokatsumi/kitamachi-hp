@@ -45,8 +45,6 @@
         .ev-date .to { display: block; font-size: .72rem; font-weight: 700; line-height: 1; margin: .2rem 0 .05rem; }
         .ev-date.sun { background: #fde8e6; color: #b42318; } .ev-date.sat { background: #e4effc; color: #1d5fb4; }
         .ev-past { opacity: .55; }
-        .ev-tab { color: var(--muted); transition: background .2s, color .2s; }
-        .ev-tab[aria-pressed="true"] { background: #fff; color: var(--green); box-shadow: 0 1px 3px rgba(0,0,0,.12); }
         .mcal { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); border-top: 1px solid rgba(0,0,0,.06); border-left: 1px solid rgba(0,0,0,.06); }
         .mcal > * { border-right: 1px solid rgba(0,0,0,.06); border-bottom: 1px solid rgba(0,0,0,.06); }
         .mcal .wh { text-align: center; font-size: .72rem; font-weight: 700; padding: .3rem 0; color: var(--muted); }
@@ -177,11 +175,7 @@
                         </div>
                     </div>
                     <div class="card p-2 md:p-3">
-                        <div class="flex gap-1 p-1 m-1 mb-2 rounded-full bg-black/5 w-fit" role="group" aria-label="予定の表示切り替え">
-                            <button type="button" data-ev-view="month" class="ev-tab inline-flex items-center gap-1.5 min-h-[40px] px-4 rounded-full text-sm font-bold"><i data-lucide="calendar-days" class="w-4 h-4"></i>カレンダー</button>
-                            <button type="button" data-ev-view="list" class="ev-tab inline-flex items-center gap-1.5 min-h-[40px] px-4 rounded-full text-sm font-bold"><i data-lucide="list" class="w-4 h-4"></i>一覧</button>
-                        </div>
-                        <div id="event-month" hidden></div>
+                        <div id="event-month" class="pt-1"></div>
                         <dialog id="day-dialog" aria-labelledby="day-dialog-title">
                             <div class="flex flex-col max-h-[inherit]">
                                 <div class="flex items-center justify-between gap-2 pl-5 pr-2 py-2 border-b border-black/5">
@@ -191,9 +185,7 @@
                                 <div id="day-dialog-body" class="overflow-y-auto px-3 pb-4"></div>
                             </div>
                         </dialog>
-                        <div id="event-list"></div>
                         <div class="flex flex-wrap items-center justify-between gap-2 px-3 pt-2 pb-1 border-t border-black/5">
-                            <button type="button" id="event-past-btn" class="inline-flex items-center gap-1 min-h-[44px] text-sm font-bold text-[var(--muted)] hover:text-[var(--ink)]" hidden><i data-lucide="history" class="w-4 h-4"></i><span>今月の終わった予定も見る</span></button>
                             <a href="https://calendar.google.com/calendar/embed?src=nishikawaguchi.kitamachi%40gmail.com&ctz=Asia%2FTokyo&hl=ja&mode=MONTH&showTitle=0&showNav=1&showPrint=0&showTabs=0&showCalendars=0" target="_blank" rel="noopener noreferrer" class="ml-auto inline-flex items-center gap-1 min-h-[44px] text-sm font-bold text-[var(--green)] hover:text-[var(--green-dark)]"><i data-lucide="calendar-days" class="w-4 h-4"></i>Googleカレンダーで見る<i data-lucide="arrow-up-right" class="w-4 h-4"></i></a>
                         </div>
                     </div>
@@ -295,11 +287,9 @@
             monthly.src = 'images/top/' + String(month).padStart(2, '0') + '.jpg';
         }
 
-        // これからの予定：data/events.js（北町カレンダーから自動作成）を一覧で表示
+        // これからの予定：data/events.js（北町カレンダーから自動作成）を月のカレンダーで表示
         (function () {
-            const box = document.getElementById('event-list');
             const all = window.KITAMACHI_EVENTS || [];
-            const SHOW = 6;
             const WD = ['日', '月', '火', '水', '木', '金', '土'];
             const today = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10); // 日本時間の今日
             const dt = s => new Date(s + 'T00:00:00Z');
@@ -307,8 +297,6 @@
             const jp = s => { const d = dt(s); return (d.getUTCMonth() + 1) + '月' + d.getUTCDate() + '日（' + WD[d.getUTCDay()] + '）'; };
             const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
             const ico = (name, cls) => { const i = document.createElement('i'); i.setAttribute('data-lucide', name); i.className = cls; return i; };
-            const upcoming = all.filter(e => (e.end || e.start) >= today);
-            const past = all.filter(e => (e.end || e.start) < today && e.start.slice(0, 7) === today.slice(0, 7));
 
             function row(e, isPast) {
                 const li = el('li', 'flex gap-3 px-2 py-3' + (isPast ? ' ev-past' : ''));
@@ -347,46 +335,8 @@
                 li.append(badge, body);
                 return li;
             }
-            function list(items, isPast) {
-                const frag = document.createDocumentFragment();
-                let month = '';
-                items.forEach(e => {
-                    const m = e.start.slice(0, 7);
-                    if (m !== month) {
-                        month = m;
-                        frag.appendChild(el('p', 'px-2 pt-3 pb-1 text-xs font-bold text-[var(--muted)]', Number(m.slice(0, 4)) + '年' + Number(m.slice(5)) + '月'));
-                    }
-                    const ul = frag.lastChild && frag.lastChild.tagName === 'UL' ? frag.lastChild : frag.appendChild(el('ul', 'divide-y divide-black/5'));
-                    ul.appendChild(row(e, isPast));
-                });
-                return frag;
-            }
-            const main = el('div');
-            if (!upcoming.length) main.appendChild(el('p', 'px-3 py-6 text-sm text-[var(--muted)]', 'これからの予定は、まだ登録されていません。'));
-            main.appendChild(list(upcoming.slice(0, SHOW)));
-            box.appendChild(main);
-            if (upcoming.length > SHOW) {
-                const rest = el('div'); rest.hidden = true; rest.appendChild(list(upcoming.slice(SHOW)));
-                const more = el('button', 'w-full min-h-[44px] text-sm font-bold text-[var(--green)] hover:text-[var(--green-dark)]', 'もっと見る（あと' + (upcoming.length - SHOW) + '件）');
-                more.type = 'button';
-                more.addEventListener('click', () => { rest.hidden = false; more.remove(); });
-                box.append(rest, more);
-            }
-            if (past.length) {
-                const pastBox = el('div', 'border-t border-black/5 mt-1'); pastBox.hidden = true;
-                pastBox.appendChild(list(past, true));
-                box.appendChild(pastBox);
-                const btn = document.getElementById('event-past-btn');
-                btn.hidden = false;
-                btn.addEventListener('click', () => {
-                    pastBox.hidden = !pastBox.hidden;
-                    btn.querySelector('span').textContent = pastBox.hidden ? '今月の終わった予定も見る' : '終わった予定を閉じる';
-                });
-            }
-
-            // カレンダー（月表示）：マスには予定の名前だけを出し、日付を押すとその日の詳細を下に出す
+            // カレンダー（月表示）：マスには予定の名前だけを出し、予定のある日を押すとその日の詳細を重ねて出す
             const monthBox = document.getElementById('event-month');
-            const pastBtn = document.getElementById('event-past-btn');
             const on = (e, day) => e.start <= day && day <= (e.end || e.start);
             let ym = today.slice(0, 7);
             const minYm = (() => { const d = dt(today); d.setUTCMonth(d.getUTCMonth() - 1); return d.toISOString().slice(0, 7); })();
@@ -443,17 +393,7 @@
                 monthBox.append(nav, grid);
                 if (window.lucide) lucide.createIcons();
             }
-            const tabs = document.querySelectorAll('.ev-tab');
-            const pastWasHidden = pastBtn.hidden;
-            function view(v) {
-                tabs.forEach(t => t.setAttribute('aria-pressed', String(t.dataset.evView === v)));
-                monthBox.hidden = v !== 'month';
-                box.hidden = v !== 'list';
-                pastBtn.hidden = v !== 'list' || pastWasHidden;
-                if (v === 'month') drawMonth();
-            }
-            tabs.forEach(t => t.addEventListener('click', () => view(t.dataset.evView)));
-            view('month');
+            drawMonth();
         })();
 
         // 回覧・ごみ収集日カレンダー：data/kairan.js の先頭（最新月）を表示
