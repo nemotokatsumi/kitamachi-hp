@@ -2,6 +2,40 @@
 // type: 'link' = 発行元の公式サイトへのリンク / 'pdf' = このサイトに置いたPDF
 window.KITAMACHI_KAIRAN = [
     {
+        month: '2027-01',
+        label: '2027年1月',
+        gomi: { ja: 'pdfs/gomi/2027-01-ja.pdf', zh: 'pdfs/gomi/2027-01-zh.pdf', en: 'pdfs/gomi/2027-01-en.pdf' },
+        groups: [
+            {
+                name: '北町町会から',
+                items: [
+                    { title: '資源回収のお知らせ（1月：10日・24日／2月：7日・14日・28日）', issuer: '北町町会', type: 'pdf', url: 'pdfs/kairan/2027-01/shigen-kaishu.pdf' },
+                    { title: '令和8年度 社協会員制度の会費の協力について（お礼）', issuer: '北町町会', type: 'pdf', url: 'pdfs/kairan/2027-01/shakyo-kaihi-orei.pdf' }
+                ]
+            },
+            {
+                name: '地域の行事',
+                items: [
+                    { title: '川口診療所 公開講座「『家庭医』にできること」（1/16（土）10:00〜11:30・リリア川口）', issuer: '医療生協さいたま 川口診療所', type: 'pdf', url: 'pdfs/kairan/2027-01/kawaguchi-shinryojo-kouza.pdf' }
+                ]
+            },
+            {
+                name: '市・公共機関から',
+                items: [
+                    { title: '西川口駅前交番 ミニ広報紙 令和9年1月号', issuer: '川口警察署 西川口駅前交番', type: 'pdf', url: 'pdfs/kairan/2027-01/kouban-minikouhou.pdf' },
+                    { title: '自転車泥棒が多発しています／特殊詐欺対策アプリ', issuer: '武南警察署・川口警察署・川口市', type: 'pdf', url: 'pdfs/kairan/2027-01/jitensha-tounan-sagi-taisaku.pdf' },
+                    { title: '政治家の寄附禁止ルールブック', issuer: '明るい選挙推進協会', type: 'pdf', url: 'pdfs/kairan/2027-01/seijika-kifu-kinshi.pdf' }
+                ]
+            },
+            {
+                name: '学校から',
+                items: [
+                    { title: '仲町小だより 12月号（12/15発行）', issuer: '川口市立仲町小学校', type: 'pdf', url: 'pdfs/kairan/2027-01/nakamachi-sho-dayori-12.pdf' }
+                ]
+            }
+        ]
+    },
+    {
         month: '2026-12',
         label: '2026年12月',
         gomi: { ja: 'pdfs/gomi/2026-12-ja.pdf', zh: 'pdfs/gomi/2026-12-zh.pdf', en: 'pdfs/gomi/2026-12-en.pdf' },
